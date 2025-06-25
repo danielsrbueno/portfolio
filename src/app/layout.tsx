@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "",
+  title: "Dan Bueno | Portfolio",
   description: "",
 };
 
@@ -12,8 +12,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`antialiased`}>
+    <html lang="pt-br">
+      <body className={`w-full h-dvh antialiased`}>
         {children}
       </body>
     </html>
