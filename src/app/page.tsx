@@ -1,9 +1,9 @@
-import Navbar from "@/components/shared/navbar";
+import HeroSection from "@/components/home/hero-section";
 
 export default function Home() {
   return (
-    <div className="">
-      <Navbar />
+    <div className="h-full w-full">
+      <HeroSection />
     </div>
   );
 }

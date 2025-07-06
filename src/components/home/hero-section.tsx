@@ -1,0 +1,41 @@
+import { AuroraText } from "../magicui/aurora-text";
+import { InteractiveHoverButton } from "../magicui/interactive-hover-button";
+import Particles from "../reactbits/Particles";
+import ShinyText from "../reactbits/ShinyText";
+import ContactDrawer from "../shared/contact-drawer";
+import CopyButton from "./copy-button";
+
+
+export default function HeroSection () {
+  return (
+    <section className="w-full h-dvh relative flex flex-col justify-center items-center z-10">
+      <div className="absolute inset-0 min-w-full min-h-full -z-0">
+        <Particles
+          className="min-w-full h-screen"
+          speed={0.05}
+          particleHoverFactor={0.2}
+          particleCount={300}
+          cameraDistance={80}
+          particleSpread={15}
+          alphaParticles
+          moveParticlesOnHover
+        />
+      </div>
+      <div className="w-full flex flex-1 flex-col justify-center items-center overflow-x-hidden">
+        <ShinyText speed={3} text="Seu próximo desenvolvedor" className="w-full text-hero text-center font-bold overflow-x-hidden select-none" />
+        <AuroraText speed={1.8} className="w-fit text-8xl text-center font-serif font-black italic -mt-6 select-none">
+          FullStack
+        </AuroraText>
+        <p className="w-full text-center text-muted-foreground text-xl font-medium mt-4 select-none">
+          Olá! Sou o Daniel Bueno, tenho 17 anos, sou desenvolvedor Fullstack
+        </p>
+        <div className="w-full flex justify-center items-center mt-8 gap-8">
+          <ContactDrawer>
+            <InteractiveHoverButton>Vamos conversar</InteractiveHoverButton>
+          </ContactDrawer>
+          <CopyButton text="contato@danbueno.com" />
+        </div>
+      </div>
+    </section>
+  )
+}
