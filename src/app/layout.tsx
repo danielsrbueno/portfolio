@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { Toaster } from "@/components/ui/sonner";
+import Navbar from "@/components/shared/navbar";
 
 export const metadata: Metadata = {
-  title: "Dan Bueno | Portfolio",
+  title: "Daniel Bueno | Portfolio",
   description: "",
 };
 
@@ -13,9 +15,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-br">
-      <body className={`w-full h-dvh antialiased`}>
-        {children}
-      </body>
+        <body className={`w-full h-dvh antialiased selection:text-accent selection:bg-accent-foreground`}>
+          <Navbar />
+          {children}
+          <Toaster richColors />
+        </body>
     </html>
   );
 }
