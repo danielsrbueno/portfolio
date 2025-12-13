@@ -27,7 +27,7 @@ export default function HeroSection () {
           FullStack
         </AuroraText>
         <p className="w-full text-center text-muted-foreground text-xl font-medium mt-4 select-none">
-          Olá! Sou o Daniel Bueno, tenho 17 anos, sou desenvolvedor Fullstack
+          Olá! Sou o Daniel Bueno, tenho 18 anos, sou desenvolvedor Fullstack
         </p>
         <div className="w-full flex justify-center items-center mt-8 gap-8">
           <ContactDrawer>

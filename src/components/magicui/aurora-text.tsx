@@ -29,14 +29,14 @@ export const AuroraText = memo(
       <span className={`relative inline-block ${className}`}>
         <span className="sr-only">{children}</span>
         <span
-          className="relative animate-aurora bg-[length:200%_auto] bg-clip-text text-transparent z-10 select-none"
+          className="relative animate-aurora-text bg-[length:200%_auto] bg-clip-text text-transparent z-10 select-none"
           style={gradientStyle}
           aria-hidden="true"
         >
           {children}
         </span>
         <span
-          className="absolute blur-2xl inset-0 animate-aurora bg-[length:200%_auto] bg-clip-text text-transparent select-none"
+          className="absolute blur-2xl inset-0 animate-aurora-text bg-[length:200%_auto] bg-clip-text text-transparent select-none"
           style={gradientStyle}
           aria-hidden="true"
         >

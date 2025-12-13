@@ -1,0 +1,39 @@
+import { InteractiveHoverButton } from "../magicui/interactive-hover-button";
+import { SpinningText } from "../magicui/spinning-text";
+import Beams from "../reactbits/Beams";
+import MagneticButton from "../ui/magnetic-button";
+import ContactDrawer from "./contact-drawer";
+
+export default function InviteCard() {
+  return (
+    <section className="py-20 rounded-2xl h-[40rem] max-sm:h-[50rem] relative">
+      <SpinningText duration={20} radius={7} className="w-10 font-mono translate-4">Open to Work • Open to Work • </SpinningText>
+      <div className="relative w-full h-full overflow-hidden rounded-2xl">
+        <Beams
+          beamWidth={4}
+          beamHeight={25}
+          beamNumber={10}
+          lightColor="#fb7185"
+          speed={2.3}
+          scale={0.2}
+          rotation={145}
+        />
+      </div>
+      <div className="mx-auto h-min bg-black/20 backdrop-blur-md max-sm:w-[90%] p-12 rounded-xl text-center absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+        <h2 className="text-3xl font-bold mb-6">
+          Entre em contato comigo!
+        </h2>
+        <p className="text-gray-300 max-w-2xl mx-auto">
+          Quer que eu desenvolva um projeto para você ou sua empresa? Ou talvez queira apenas bater um papo sobre tecnologia e inovação? Fique à vontade para entrar em contato comigo. Gosto conhecer novas pessoas e discutir ideias interessantes!
+        </p>
+        <div className="flex items-center justify-center p-8">
+          <MagneticButton distance={1.25}>
+            <ContactDrawer>
+              <InteractiveHoverButton>Vamos conversar</InteractiveHoverButton>
+            </ContactDrawer>
+          </MagneticButton>
+        </div>
+      </div>
+    </section>
+  );
+}
