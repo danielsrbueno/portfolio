@@ -10,10 +10,10 @@ import { motion } from "framer-motion";
 import { usePathname } from "next/navigation";
 
 const navLinks = [
-  { href: "/", label: "Início", width: 54.25, left: 20 },
-  { href: "/about", label: "Sobre mim", width: 93.35, left: 86 },
-  { href: "/projects", label: "Projetos", width: 74.70, left: 192  },
-  { href: "/blog", label: "Blog", width: 48.03, left: 278  },
+  { href: "/", label: "Início", width: 56.234375, left: 20 },
+  { href: "/about", label: "Sobre mim", width: 97.15625, left: 88 },
+  { href: "/projects", label: "Projetos", width: 77.890625, left: 197  },
+  { href: "/blog", label: "Blog", width: 49.75, left: 287  },
 ];
 
 export default function Navbar() {
@@ -91,6 +91,7 @@ const Tab = ({ children, href, setPosition }: { children: React.ReactNode; href:
           left: (ref.current as HTMLElement).offsetLeft,
           width: width,
         });
+        console.log(width, (ref.current as HTMLElement).offsetLeft);
       }}
       className="relative z-10 block text-accent-foreground/80 hover:text-accent-foreground transition-all duration-200 ease-in-out px-2" 
       href={href}
