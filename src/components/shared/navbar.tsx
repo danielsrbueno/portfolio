@@ -20,7 +20,6 @@ export default function Navbar() {
   const [position, setPosition] = useState({ 
     left: 0,
     width: 0,
-    opacity: 1,
   });
 
   const [currentLink, setCurrentLink] = useState(navLinks[0]);
@@ -28,7 +27,8 @@ export default function Navbar() {
 
   useEffect(() => {
     setCurrentLink(navLinks.find(link => link.href === pathname) ?? navLinks[0]);
-  }, [pathname])
+    setPosition({ left: currentLink?.left || 0, width: currentLink?.width || 0 });
+  }, [currentLink?.left, currentLink?.width, pathname])
 
   
   return (
@@ -59,7 +59,7 @@ export default function Navbar() {
       <div 
         className="relative flex items-center gap-3 px-5 py-2"
         onMouseLeave={() => {
-          setPosition({ left: currentLink?.left || 0, width: currentLink?.width || 0, opacity: 1 });
+          setPosition({ left: currentLink?.left || 0, width: currentLink?.width || 0});
         }}
       >
         {navLinks.map((link) => (
@@ -79,7 +79,7 @@ export default function Navbar() {
   );
 }
 
-const Tab = ({ children, href, setPosition }: { children: React.ReactNode; href: string; setPosition: React.Dispatch<React.SetStateAction<{ left: number; width: number; opacity: number }>> }) => {
+const Tab = ({ children, href, setPosition }: { children: React.ReactNode; href: string; setPosition: React.Dispatch<React.SetStateAction<{ left: number; width: number }>> }) => {
   const ref = useRef(null);
   return (
     <Link 
@@ -91,7 +91,6 @@ const Tab = ({ children, href, setPosition }: { children: React.ReactNode; href:
         setPosition({ 
           left: (ref.current as HTMLElement).offsetLeft,
           width: width,
-          opacity: 1,
         });
         console.log(width, (ref.current as HTMLElement).offsetLeft);
 
@@ -102,7 +101,7 @@ const Tab = ({ children, href, setPosition }: { children: React.ReactNode; href:
   )
 };
 
-const Cursor = ({ position }: { position: { left: number; width: number; opacity: number } }) => {
+const Cursor = ({ position }: { position: { left: number; width: number } }) => {
   return (
     <motion.span 
       className="absolute z-0 h-8 rounded-full bg-accent-foreground/50" 
