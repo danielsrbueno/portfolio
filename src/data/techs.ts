@@ -143,6 +143,8 @@ export const Techs = [
         icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlite/sqlite-plain.svg",
       },
     },
+  },
+  {
     Tools: {
       vscode: {
         name: "Visual Studio Code",

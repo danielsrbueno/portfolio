@@ -3,6 +3,7 @@ import Image from "next/image";
 import AnimatedContent from "../reactbits/AnimatedContent";
 
 export function TechCardGrid() {
+  console.log(Techs);
   return (
     <div className="p-10 space-y-8">
       {Techs.map((group, idx) => {
@@ -10,13 +11,13 @@ export function TechCardGrid() {
         const techs = Object.values(group)[0];
 
         return (
-          <AnimatedContent delay={0.4 + idx * 0.5} key={idx}>
+          <AnimatedContent delay={0.4 + idx * 0.3} key={idx}>
             <h2 className="text-xl text-center font-mono tracking-tighter font-bold mb-3">{categoryName}</h2>
             <div className="flex flex-wrap items-center justify-center gap-2.5">
               {Object.entries(techs as Record<string, ITech>).map(([key, tech]) => (
                 <AnimatedContent
                   key={key}
-                  delay={0.7 + idx * 0.3}
+                  delay={0.6 + idx * 0.3}
                   direction="horizontal"
                   ease="power3.out"
                   disappearEase="power3.in"
