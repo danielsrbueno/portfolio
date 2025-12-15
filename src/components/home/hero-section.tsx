@@ -23,7 +23,7 @@ export default function HeroSection () {
       </div>
       <div className="w-full flex flex-1 flex-col justify-center items-center overflow-x-hidden">
         <ShinyText speed={3} text="Seu próximo desenvolvedor" className="w-full text-hero text-center font-bold overflow-x-hidden select-none" />
-        <AuroraText speed={1.8} className="w-fit text-8xl text-center font-serif font-black italic -mt-6 select-none">
+        <AuroraText speed={1.8} className="w-fit text-8xl text-center font-serif font-extrabold italic -mt-6 select-none">
           FullStack
         </AuroraText>
         <p className="w-full text-center text-muted-foreground text-xl font-medium mt-4 select-none">
