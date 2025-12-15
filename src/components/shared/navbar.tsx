@@ -34,7 +34,7 @@ export default function Navbar() {
   return (
     <nav className="w-full h-20 fixed z-50 mx-auto inset-x-0 flex items-center justify-around px-40 text-foreground bg-linear-to-t from-transparent to-background/70">
       <GradualBlur
-        style={{zIndex: -100}}
+        style={{ zIndex: -100 }}
         className=""
         target="parent"
         position="top"
@@ -72,7 +72,7 @@ export default function Navbar() {
       </div>
       <div>
         <ContactDrawer>
-          <Link className="bg-accent-foreground/80 text-accent/90 rounded-full px-5 py-2 hover:bg-accent-foreground hover:text-accent duration-200 transition-all" href="/">Contato</Link>
+          <button className="bg-accent-foreground/80 text-accent/90 rounded-full px-5 py-2 cursor-pointer hover:bg-accent-foreground hover:text-accent duration-200 transition-all">Contato</button>
         </ContactDrawer>
       </div>
     </nav>
@@ -87,13 +87,10 @@ const Tab = ({ children, href, setPosition }: { children: React.ReactNode; href:
       onMouseEnter={() => {
         if (!ref.current) return;
         const { width } = (ref.current as HTMLElement).getBoundingClientRect();
-
         setPosition({ 
           left: (ref.current as HTMLElement).offsetLeft,
           width: width,
         });
-        console.log(width, (ref.current as HTMLElement).offsetLeft);
-
       }}
       className="relative z-10 block text-accent-foreground/80 hover:text-accent-foreground transition-all duration-200 ease-in-out px-2" 
       href={href}
@@ -104,7 +101,7 @@ const Tab = ({ children, href, setPosition }: { children: React.ReactNode; href:
 const Cursor = ({ position }: { position: { left: number; width: number } }) => {
   return (
     <motion.span 
-      className="absolute z-0 h-8 rounded-full bg-accent-foreground/50" 
+      className="absolute z-0 h-9 rounded-full bg-accent-foreground/50" 
       animate={position}
     />
   )
