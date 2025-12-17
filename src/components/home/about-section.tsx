@@ -7,10 +7,10 @@ import TechText from "../global/tech-text";
 
 export default function AboutSection() {
   return (
-    <section className="w-full flex flex-col z-10 bg-accent-foreground text-accent text-lg selection:bg-background selection:text-accent-foreground p-10">
+    <section className="relative w-dvw flex flex-col z-10 bg-accent-foreground text-accent text-lg selection:bg-background selection:text-accent-foreground p-10 -left-9 2xl:-left-60">
       <h1 className="text-4xl font-black font-serif italic px-6">Um pouco sobre mim...</h1>
-      <div className="flex items-center justify-around gap-10 w-full max-w-7xl flex-wrap">
-        <div className="max-w-2xl p-6 flex flex-col gap-4 indent-2">
+      <div className="flex items-center justify-around gap-10 w-full flex-wrap">
+        <div className="w-1/2 p-6 flex flex-col gap-4 indent-2">
           <p>Meu nome é Daniel Bueno. Sou apaixonado por tecnologia desde pequeno. Comecei a desenvolver e programar em 2022, me apaixonei completamente pela programação e, desde então, tenho buscado aprimorar me constantemente. Sendo assim, me candidatei ao processo seletivo para ingressar na Etec Jaraguá, no curso de Desenvolvimento de Sistemas com Ensino Médio, e felizmente, fui aprovado em segundo lugar.</p>
           <p>Atualmente, estou no 3º ano do ensino médio na Etec Jaraguá. Faço projetos com <TechText text="React" />, <TechText text="Next.js" />, <TechText text="Node.js" />, <TechText text="Nest.js" />, dentre outras tecnologias, e desejo explorar novas linguagens, ferramentas e frameworks. Pretendo me candidatar a vagas de estágio para adquirir experiência profissional, pois ainda não trabalhei na área.</p>
           <Link href="/about" className="w-fit">
