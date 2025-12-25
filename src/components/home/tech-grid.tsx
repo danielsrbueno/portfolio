@@ -6,16 +6,16 @@ export function TechCardGrid() {
   return (
     <div className="p-10 space-y-8">
       {Techs.map((group, idx) => (
-        <AnimatedContent delay={0.4 + idx * 0.3} key={group.category}>
+        <AnimatedContent delay={0.4 + idx * 0.2} key={group.category}>
           <h2 className="text-xl text-center font-mono tracking-tighter font-bold mb-3">
             {group.category}
           </h2>
 
           <div className="flex flex-wrap items-center justify-center gap-2.5">
-            {group.items.map((tech, techIdx) => (
+            {group.items.map((tech) => (
               <AnimatedContent
                 key={tech.name}
-                delay={0.6 + idx * 0.3 + techIdx * 0.05}
+                delay={0.6 + idx * 0.2}
                 direction="horizontal"
                 ease="power3.out"
                 disappearEase="power3.in"

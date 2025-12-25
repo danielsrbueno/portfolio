@@ -4,6 +4,7 @@
 }
 
 export interface IProject {
+  slug: string;
   icon: string;
   title: string;
   image: string;
@@ -17,6 +18,7 @@ export interface IProject {
 
 export const projects = [
   {
+    slug: "flyra",
     icon: "https://res.cloudinary.com/dtvc1ejqk/image/upload/v1749691050/logo-mini-390x394_zm1jbb.png",
     title: "Flyra Drones",
     image: "https://res.cloudinary.com/dtvc1ejqk/image/upload/v1761695715/flyra-resized_wvkcdm.webp",
@@ -31,6 +33,7 @@ export const projects = [
     theme: "#5284e0"
   },
   {
+    slug: "short-summary",  
     icon: "https://res.cloudinary.com/dtvc1ejqk/image/upload/v1761694956/short-logo_qqjtnm.svg",
     title: "Short Summary",
     image: "https://res.cloudinary.com/dtvc1ejqk/image/upload/v1761694956/short_fpd99h.webp",
@@ -42,6 +45,7 @@ export const projects = [
     theme: "#8152e0"
   },
   {
+    slug: "ticket-generator",
     icon: "https://codingconf.netlify.app/favicon.ico",
     title: "Ticket Generator",
     image: "https://res.cloudinary.com/dtvc1ejqk/image/upload/v1761694958/ticket_kn9rcu.webp",
@@ -53,6 +57,7 @@ export const projects = [
     theme: "#e18275"
   },
   {
+    slug: "ds-jaragua",
     icon: "https://ds-jaragua.vercel.app/assets/logo-7e40ab17.svg",
     title: "DS Jaraguá",
     image: "https://res.cloudinary.com/dtvc1ejqk/image/upload/v1761694959/ds_ffigxp.webp",

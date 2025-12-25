@@ -1,7 +1,7 @@
 "use client";
 
 import { projects, ProjectTag } from "@/data/projects"
-import { Calendar } from "lucide-react";
+import { Calendar, CircleEllipsis, FolderGit2 } from "lucide-react";
 import Image from "next/image"
 import { Button } from "../ui/button";
 import Link from "next/link";
@@ -27,6 +27,7 @@ export default function ProjectsSection() {
       },
     });
   }, []);
+  
   return (
     <section>
       <h1 className="text-5xl font-black font-serif italic pl-32">Projetos</h1>
@@ -42,6 +43,7 @@ export default function ProjectsSection() {
             <div className="w-1/2 h-full flex flex-col justify-evenly pt-10">
               <span className="w-full px-10 flex items-center gap-6">
                 <Image
+                  className="drop-shadow-xl drop-shadow-black/20"
                   src={project.icon}
                   alt={project.title}
                   width={92}
@@ -55,13 +57,13 @@ export default function ProjectsSection() {
               </div>
               <div className="w-full px-10 pb-10 flex items-center gap-4">
                 <Link href={project.link} target="_blank" rel="noopener noreferrer">
-                  <Button className="cursor-pointer">Visitar projeto</Button>
+                  <Button className="cursor-pointer relative overflow-hidden transition-all duration-300 hover:bg-background hover:text-accent-foreground hover:ring-2 hover:ring-neutral-800 hover:ring-offset-2"><CircleEllipsis /> Visitar projeto</Button>
                 </Link>
                 <Link href={project.repository} target="_blank" rel="noopener noreferrer">
-                  <Button className="cursor-pointer">Ver repositório</Button>
+                  <Button className="cursor-pointer relative overflow-hidden transition-all duration-300 hover:bg-background hover:text-accent-foreground hover:ring-2 hover:ring-neutral-800 hover:ring-offset-2"><FolderGit2 /> Ver repositório</Button>
                 </Link>
-                <Link href={`/projects/${project.title.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, "-")}`}>
-                  <Button className="cursor-pointer">Mais detalhes</Button>
+                <Link href={`/projects/${project.slug}`}>
+                  <Button className="cursor-pointer relative overflow-hidden transition-all duration-300 hover:bg-background hover:text-accent-foreground hover:ring-2 hover:ring-neutral-800 hover:ring-offset-2"><CircleEllipsis /> Mais detalhes</Button>
                 </Link>
               </div>
             </div>
@@ -80,6 +82,7 @@ export default function ProjectsSection() {
                     .map((tag) => ({
                       node: (
                         <Image
+                          className="drop-shadow-sm drop-shadow-black/70"
                           src={tag.icon}
                           alt={tag.name}
                           width={24}
