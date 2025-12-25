@@ -1,0 +1,63 @@
+import { Github, Heart, Linkedin, MessageCircle } from "lucide-react";
+import Link from "next/link";
+import Image from "next/image";
+import logo from "@public/logos/logo-dark.svg";
+import { Button } from "../ui/button";
+import ContactDrawer from "./contact-drawer";
+
+export default function Footer() {
+  const techs = [
+    "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg", 
+    "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg",
+    "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-plain.svg", 
+    "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg",
+  ];
+  return (
+    <footer className="w-full flex flex-col bg-black/35 pt-4 border-t border-t-accent/20 text-center text-sm text-muted-foreground gap-4">
+      <div className="flex py-4 justify-evenly items-center">
+        <div className="w-1/2 flex flex-col px-8 gap-2">
+          <Link href={"/"}>
+            <Image src={logo} alt="Logo" width={60} height={60} className="opacity-85 drop-shadow-lg drop-shadow-accent-foreground/20 hover:scale-[1.02] hover:opacity-100 hover:drop-shadow-accent-foreground/40 transition-all duration-300 ease-in-out" />
+          </Link>
+          <p className="flex items-center w-fit">Feito com muito <Heart color="red" className="mx-1 w-5" /> por mim com {techs.map((tech, index) => (
+            <Image key={index} src={tech} alt="Tech Icon" width={20} height={20} className="mx-1 " />
+          ))}.</p>
+          <ContactDrawer>
+            <Button className="cursor-pointer rounded-full w-40 hover:bg-zinc-950 hover:text-accent-foreground transition-all ">
+              <span className="relative flex size-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75"/>
+                <span className="relative inline-flex size-2 rounded-full bg-green-500" />
+              </span>
+              Open to work
+            </Button>
+          </ContactDrawer>
+        </div>
+        <div className="w-1/2 flex flex-col items-center gap-2 font-mono">
+          <h3 className="font-semibold text-sm uppercase font-mono text-secondary-foreground/50">Páginas</h3>
+          <div className="flex flex-col gap-1">
+            <Link href={"/"} className="hover:text-accent-foreground transition-all duration-150">Início</Link>
+            <Link href={"/about"} className="hover:text-accent-foreground transition-all duration-150">Sobre Mim</Link>
+            <Link href={"/projects"} className="hover:text-accent-foreground transition-all duration-150">Projetos</Link>
+            <Link href={"/blog"} className="hover:text-accent-foreground transition-all duration-150">Blog</Link>
+          </div>
+        </div>
+      </div>
+      <div className="py-3 flex justify-around items-center">
+        <p className="text-sm">
+          &copy; {new Date().getFullYear()} <Link href={"/"} className="text-accent-foreground font-semibold">Daniel Bueno.</Link> Todos os direitos reservados.
+        </p>
+        <div className="text-lg font-bold flex gap-4">
+          <Link href="https://github.com/danielsrbueno" title="GitHub" target="_blank">
+            <Github className="text-muted-foreground hover:text-accent-foreground cursor-pointer transition-all duration-150"/>
+          </Link>
+          <Link href="https://linkedin.com/in/danielsrbueno" title="LinkedIn" target="_blank">
+            <Linkedin className="text-muted-foreground hover:text-blue-500 cursor-pointer transition-all duration-150"/>
+          </Link>
+          <Link href="https://api.whatsapp.com/send?phone=5511960538467" title="WhatsApp" target="_blank">
+            <MessageCircle className="text-muted-foreground hover:text-lime-500 cursor-pointer transition-all duration-150"/>
+          </Link>
+        </div>
+      </div>
+    </footer>
+  );
+}

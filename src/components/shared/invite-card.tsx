@@ -4,9 +4,9 @@ import Beams from "../reactbits/Beams";
 import MagneticButton from "../ui/magnetic-button";
 import ContactDrawer from "./contact-drawer";
 
-export default function InviteCard() {
+export default function InviteCard({className}: {className?: string}) {
   return (
-    <section className="py-20 rounded-2xl h-[40rem] max-sm:h-[50rem] relative">
+    <section className={`py-20 rounded-2xl h-[40rem] max-sm:h-[50rem] relative ${className}`}>
       <SpinningText duration={20} radius={7} className="w-10 font-mono translate-4">Open to Work • Open to Work • </SpinningText>
       <div className="relative w-full h-full overflow-hidden rounded-2xl">
         <Beams
