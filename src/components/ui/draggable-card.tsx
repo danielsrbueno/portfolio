@@ -186,6 +186,6 @@ export const DraggableCardContainer = ({
   children?: React.ReactNode;
 }) => {
   return (
-    <div className={cn("[perspective:3000px] max-sm:-ml-10 max-md:-ml-28", className)}>{children}</div>
+    <div className={cn("[perspective:3000px] max-w-dvw max-h-dvh max-sm:-ml-10 max-md:-ml-28 z-0", className)}>{children}</div>
   );
 };
