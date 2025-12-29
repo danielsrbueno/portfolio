@@ -32,7 +32,7 @@ export default function Navbar() {
 
   
   return (
-    <nav className="w-full h-20 fixed z-50 mx-auto inset-x-0 flex items-center justify-around px-40 text-foreground bg-linear-to-t from-transparent to-background/70">
+    <nav className="w-full h-20 fixed z-50 mx-auto inset-x-0 flex items-center justify-around px-40 text-foreground bg-linear-to-t from-transparent to-background/70 max-md:invisible">
       <GradualBlur
         style={{ zIndex: -100 }}
         className=""

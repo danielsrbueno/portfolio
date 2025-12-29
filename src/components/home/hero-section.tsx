@@ -8,7 +8,7 @@ import CopyButton from "./copy-button";
 
 export default function HeroSection () {
   return (
-    <section className="w-full h-dvh relative flex flex-col justify-center items-center z-10">
+    <section className="w-full h-dvh relative flex flex-col justify-center items-center z-10 max-w-6xl max-sm:px-4 max-xl:px-2 2xl:max-w-7xl mx-auto">
       <div className="absolute inset-0 min-w-full min-h-full -z-0">
         <Particles
           className="min-w-full h-screen"
@@ -22,14 +22,14 @@ export default function HeroSection () {
         />
       </div>
       <div className="w-full flex flex-1 flex-col justify-center items-center overflow-x-hidden">
-        <ShinyText speed={3} text="Seu próximo desenvolvedor" className="w-full text-hero text-center font-bold overflow-x-hidden select-none" />
-        <AuroraText speed={1.8} className="w-fit text-8xl text-center font-serif font-extrabold italic -mt-6 select-none">
+        <ShinyText speed={3} text="Seu próximo desenvolvedor" className="w-full text-4xl text-center font-bold overflow-x-hidden select-none sm:text-hero overflow-y-hidden" />
+        <AuroraText speed={1.8} className="w-fit text-5xl text-center font-serif font-extrabold italic -mt-1 select-none sm:text-8xl sm:-mt-6">
           FullStack
         </AuroraText>
-        <p className="w-full text-center text-muted-foreground text-xl font-medium mt-4 select-none">
+        <p className="w-full text-center text-muted-foreground text-lg font-medium mt-4 select-none sm:text-xl">
           Olá! Sou o Daniel Bueno, tenho 18 anos, sou desenvolvedor Fullstack
         </p>
-        <div className="w-full flex justify-center items-center mt-8 gap-8">
+        <div className="w-full flex justify-center items-center mt-8 gap-2 flex-col sm:gap-8 sm:flex-row">
           <ContactDrawer>
             <InteractiveHoverButton>Vamos conversar</InteractiveHoverButton>
           </ContactDrawer>
