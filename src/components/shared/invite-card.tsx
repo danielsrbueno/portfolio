@@ -1,7 +1,7 @@
 import { InteractiveHoverButton } from "../magicui/interactive-hover-button";
 import { SpinningText } from "../magicui/spinning-text";
 import Beams from "../reactbits/Beams";
-import MagneticButton from "../ui/magnetic-button";
+import Magnet from "../ui/magnetic-button";
 import ContactDrawer from "./contact-drawer";
 
 export default function InviteCard({className}: {className?: string}) {
@@ -27,11 +27,11 @@ export default function InviteCard({className}: {className?: string}) {
           Quer que eu desenvolva um projeto para você ou sua empresa? Ou talvez queira apenas bater um papo sobre tecnologia e inovação? Fique à vontade para entrar em contato comigo. Gosto conhecer novas pessoas e discutir ideias interessantes!
         </p>
         <div className="flex items-center justify-center p-8">
-          <MagneticButton distance={1.25}>
+          <Magnet magnetStrength={3}>
             <ContactDrawer>
               <InteractiveHoverButton>Vamos conversar</InteractiveHoverButton>
             </ContactDrawer>
-          </MagneticButton>
+          </Magnet>
         </div>
       </div>
     </section>
