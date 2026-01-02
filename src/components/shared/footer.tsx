@@ -13,7 +13,7 @@ export default function Footer() {
     "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg",
   ];
   return (
-    <footer className="w-full flex flex-col bg-black/35 pt-4 border-t border-t-accent/20 text-center text-sm text-muted-foreground gap-4" style={{zIndex: 1000}}>
+    <footer className="w-full flex flex-col bg-black/35 pt-4 border-t border-t-accent/20 text-center text-sm text-muted-foreground gap-4 max-md:pb-20" style={{zIndex: 1000}}>
       <div className="w-full flex py-4 justify-evenly items-center md:px-4 lg:px-16 xl:px-20 2xl:px-56 mx-auto border-b border-b-accent/20">
         <div className="w-1/2 flex flex-col px-8 gap-2">
           <Link href={"/"}>
