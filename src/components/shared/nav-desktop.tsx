@@ -75,8 +75,8 @@ export default function NavbarDesktop() {
       </div>
       {visible && 
         <motion.div 
-          initial={{ opacity: 0, y: -10}}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, y: -10, filter: "blur(20px)" }}
+          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           transition={{ duration: 0.7, delay: 1.3, repeat: 1, repeatType: "reverse", repeatDelay: 0.77 }}
         >
           <span className="text-lg font-bold font-mono text-secondary-foreground select-none">{greeting}</span>
@@ -84,9 +84,9 @@ export default function NavbarDesktop() {
       }
       { !visible &&
         <motion.div 
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1 }}
+          initial={{ opacity: 0, y: -10, filter: "blur(12px)" }}
+          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          transition={{ duration: 0.7 }}
           className="relative flex items-center gap-3 px-5 py-2"
           onMouseLeave={() => {
             setPosition({ left: currentLink?.left || 0, width: currentLink?.width || 0});

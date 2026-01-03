@@ -53,8 +53,8 @@ const NavMobile = () => {
       <Dock className="fixed bottom-0 left-1/2 -translate-x-1/2 z-50 bg-background/40 md:invisible mb-4">
       { visible && 
         <motion.div 
-          initial={{ opacity: 0, y: -10}}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, y: -10, filter: "blur(20px)" }}
+          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           transition={{ duration: 0.7, delay: 1.5, repeat: 1, repeatType: "reverse", repeatDelay: 0.77 }}
         >
           <span className="font-bold font-mono text-secondary-foreground select-none px-9">{greeting}</span>
@@ -63,8 +63,8 @@ const NavMobile = () => {
        { !visible && Object.entries(dockItems).map(([key, item]) => (
           <motion.div
             key={key}
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: -10, filter: "blur(12px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             transition={{ duration: 0.7 }}
             >
             <DockIcon key={key}>
@@ -74,8 +74,8 @@ const NavMobile = () => {
         ))}
         { !visible && 
           <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: -10, filter: "blur(12px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             transition={{ duration: 0.7 }}
             className="flex items-center gap-2 h-8"
           >
