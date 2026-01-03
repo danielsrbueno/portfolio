@@ -13,6 +13,13 @@ export default function SmoothProvider({
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
 
+    const isTouch = window.matchMedia("(pointer: coarse)").matches;
+
+    if (isTouch) {
+      ScrollTrigger.normalizeScroll(true);
+      return;
+    }
+
     if (!ScrollSmoother.get()) {
       ScrollSmoother.create({
         wrapper: "#smooth-wrapper",
