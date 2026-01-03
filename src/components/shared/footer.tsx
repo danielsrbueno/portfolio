@@ -50,10 +50,10 @@ export default function Footer() {
         <div className="w-1/4 flex flex-col items-center gap-2 font-mono">
           <h3 className="font-semibold text-sm uppercase font-mono text-secondary-foreground/50">Páginas</h3>
           <div className="flex flex-col gap-1">
-            <Link href={"/"} className="hover:text-accent-foreground transition-all duration-150">Início</Link>
-            <Link href={"/about"} className="hover:text-accent-foreground transition-all duration-150">Sobre Mim</Link>
-            <Link href={"/projects"} className="hover:text-accent-foreground transition-all duration-150">Projetos</Link>
-            <Link href={"/blog"} className="hover:text-accent-foreground transition-all duration-150">Blog</Link>
+            <Link href={"/"} scroll className="hover:text-accent-foreground transition-all duration-150">Início</Link>
+            <Link href={"/about"} scroll className="hover:text-accent-foreground transition-all duration-150">Sobre Mim</Link>
+            <Link href={"/projects"} scroll className="hover:text-accent-foreground transition-all duration-150">Projetos</Link>
+            <Link href={"/blog"} scroll className="hover:text-accent-foreground transition-all duration-150">Blog</Link>
           </div>
         </div>
       </div>

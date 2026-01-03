@@ -87,6 +87,7 @@ const Tab = ({ children, href, setPosition }: { children: React.ReactNode; href:
   const ref = useRef(null);
   return (
     <Link 
+      scroll
       ref={ref}
       onMouseEnter={() => {
         if (!ref.current) return;
