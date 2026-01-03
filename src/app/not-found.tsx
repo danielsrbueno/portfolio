@@ -5,7 +5,7 @@ import Link from "next/link";
 
 export default function NotFoundPage() {
   return (
-    <div className="h-screen flex flex-col items-center justify-center gap-2">
+    <div className="h-dvh flex flex-col items-center justify-center gap-2">
       <div style={{width: '100dvw', height: '100dvh', position: 'absolute', overflow: 'hidden', zIndex: -1}}>
         <Noise
           patternSize={160}
