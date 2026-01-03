@@ -13,7 +13,7 @@ export default function NotFoundPage() {
         />
       </div>
       <h1 className="text-9xl font-extrabold font-mono opacity-10">404</h1>
-      <p className="text-xl font-mono opacity-80">Esta página está em desenvolvimento</p>
+      <p className="text-xl font-mono opacity-80 text-center">Esta página está em desenvolvimento</p>
       <Link href="/" className="font-mono opacity-80 hover:opacity-95">
         <Button className="cursor-pointer">Voltar ao início</Button>
       </Link>
