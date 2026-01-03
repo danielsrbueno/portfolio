@@ -7,7 +7,7 @@ import ContactDrawer from "./contact-drawer";
 
 export default function InviteCard({className}: {className?: string}) {
   return (
-    <AnimatedContent delay={0.9} distance={100}>
+    <AnimatedContent delay={0.7} distance={100}>
       <section className={`py-20 rounded-2xl h-[40rem] max-w-6xl max-sm:h-[50rem] relative w-11/12 sm:w-10/12 mx-auto ${className}`}>
         <SpinningText duration={20} radius={7} className="w-8 font-mono translate-3.5 md:translate-4 md:w-10">Open to Work • Open to Work •</SpinningText>
         <div className="relative w-full h-full overflow-hidden rounded-2xl">
