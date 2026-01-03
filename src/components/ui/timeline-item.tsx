@@ -22,18 +22,18 @@ export default function TimelineItem({
         <Separator className="flex-1" />
         <p>{date}</p>
       </div>
-      <div className="flex flex-row gap-3 h-full">
-        <p className="max-w-[80%] text-foreground">
-          <span className="ml-3 text-justify">{description}</span>
+      <div className="flex gap-3 h-full flex-col md:flex-row">
+        <p className="max-w-lg text-foreground">
+          <span className="ml-3 text-justify text-sm md:text-base">{description}</span>
         </p>
-        <div className="bg-white flex-1 max-w-[20%] h-min rounded-md aspect-square">
+        <div className="flex h-full rounded-md aspect-square">
           {image && (
             <Image
               src={image}
               width={200}
               height={200}
               alt="Timeline item Logo"
-              className="w-48 rounded-sm"
+              className="rounded-sm min-w-full min-h-full object-contain"
             />
           )}
         </div>
