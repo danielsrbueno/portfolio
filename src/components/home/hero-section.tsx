@@ -1,5 +1,6 @@
 import { AuroraText } from "../magicui/aurora-text";
 import { InteractiveHoverButton } from "../magicui/interactive-hover-button";
+import AnimatedContent from "../reactbits/AnimatedContent";
 import Particles from "../reactbits/Particles";
 import ShinyText from "../reactbits/ShinyText";
 import ContactDrawer from "../shared/contact-drawer";
@@ -22,19 +23,25 @@ export default function HeroSection () {
         />
       </div>
       <div className="w-full flex flex-1 flex-col justify-center items-center overflow-x-hidden">
-        <ShinyText speed={3} text="Seu próximo desenvolvedor" className="w-full text-4xl text-center font-bold overflow-x-hidden select-none sm:text-hero overflow-y-hidden" />
-        <AuroraText speed={1.8} className="w-fit text-5xl text-center font-serif font-extrabold italic -mt-1 select-none sm:text-8xl sm:-mt-6">
-          FullStack
-        </AuroraText>
-        <p className="w-full text-center text-muted-foreground text-lg font-medium mt-4 select-none sm:text-xl">
-          Olá! Sou o Daniel Bueno, tenho 18 anos, sou desenvolvedor Fullstack
-        </p>
-        <div className="w-full flex justify-center items-center mt-8 gap-2 flex-col sm:gap-8 sm:flex-row">
-          <ContactDrawer>
-            <InteractiveHoverButton>Vamos conversar</InteractiveHoverButton>
-          </ContactDrawer>
-          <CopyButton text="contato@danbueno.com" />
-        </div>
+        <AnimatedContent delay={0.5} className="flex flex-col justify-center items-center">
+          <ShinyText speed={3} text="Seu próximo desenvolvedor" className="w-full text-4xl text-center font-bold overflow-x-hidden select-none sm:text-hero overflow-y-hidden" />
+          <AuroraText speed={1.8} className="w-fit text-5xl text-center font-serif font-extrabold italic -mt-1 select-none sm:text-8xl sm:-mt-6">
+            FullStack
+          </AuroraText>
+        </AnimatedContent>
+        <AnimatedContent delay={0.7}>
+          <p className="w-full text-center text-muted-foreground text-lg font-medium mt-4 select-none sm:text-xl">
+            Olá! Sou o Daniel Bueno, tenho 18 anos, sou desenvolvedor Fullstack
+          </p>
+        </AnimatedContent>
+        <AnimatedContent delay={1.1}>
+          <div className="w-full flex justify-center items-center mt-8 gap-2 flex-col sm:gap-8 sm:flex-row">
+            <ContactDrawer>
+              <InteractiveHoverButton>Vamos conversar</InteractiveHoverButton>
+            </ContactDrawer>
+            <CopyButton text="contato@danbueno.com" />
+          </div>
+        </AnimatedContent>
       </div>
     </section>
   )
