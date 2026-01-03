@@ -26,7 +26,7 @@ const dockItems = {
 
 export default function NavMobile() {
   return (
-    <Dock className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 bg-background/40 md:invisible">
+    <Dock className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[9999] bg-background/40 md:invisible">
       {Object.entries(dockItems).map(([key, item]) => (
         <DockIcon key={key}>
           <Link href={item.href} aria-label={item.name} className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "size-12 rounded-full")}>{item.icon}</Link>

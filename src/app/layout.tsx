@@ -21,7 +21,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-br" className={`${inter.className} ${jetBrainsMono.className} ${notoSerifDisplay.className}`}>
-        <body className={`w-full h-dvh antialiased selection:text-accent selection:bg-accent-foreground`}>
+        <body className={`w-full min-h-dvh antialiased selection:text-accent selection:bg-accent-foreground`}>
           <Navbar />
           <SmoothProvider>
             {children}
