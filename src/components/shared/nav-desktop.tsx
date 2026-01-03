@@ -22,6 +22,19 @@ export default function NavbarDesktop() {
     width: 0,
   });
 
+  const [visible, setVisible] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setVisible(false);
+    }, 4000);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  const hour = new Date().getHours();
+  const greeting = hour ? hour < 12 ? "Bom dia! 🌅" : hour < 18 ? "Boa tarde! 🍂" : "Boa noite! 🌕" : "Olá! 👋";
+
   const [currentLink, setCurrentLink] = useState(navLinks[0]);
   const pathname = usePathname();
 
@@ -60,23 +73,37 @@ export default function NavbarDesktop() {
           />
         </Link>
       </div>
-      <div 
-        className="relative flex items-center gap-3 px-5 py-2"
-        onMouseLeave={() => {
-          setPosition({ left: currentLink?.left || 0, width: currentLink?.width || 0});
-        }}
-      >
-        {navLinks.map((link) => (
-          <Tab key={link.href} href={link.href} setPosition={setPosition}>
-            {link.label}
-          </Tab>
-        ))}
+      {visible && 
+        <motion.div 
+          initial={{ opacity: 0, y: -10}}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 1.3, repeat: 1, repeatType: "reverse", repeatDelay: 0.77 }}
+        >
+          <span className="text-lg font-bold font-mono text-secondary-foreground select-none">{greeting}</span>
+        </motion.div>
+      }
+      { !visible &&
+        <motion.div 
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1 }}
+          className="relative flex items-center gap-3 px-5 py-2"
+          onMouseLeave={() => {
+            setPosition({ left: currentLink?.left || 0, width: currentLink?.width || 0});
+          }}
+        >
+          {navLinks.map((link) => (
+            <Tab key={link.href} href={link.href} setPosition={setPosition}>
+              {link.label}
+            </Tab>
+          ))}
 
-        <Cursor position={position} />
-      </div>
+          <Cursor position={position} />
+        </motion.div>
+      }
       <div>
         <ContactDrawer>
-          <button className="bg-accent-foreground/80 text-accent/90 rounded-full px-5 py-2 cursor-pointer hover:bg-accent-foreground hover:text-accent duration-200 transition-all">Contato</button>
+          <button className="bg-accent-foreground/80 text-accent/90 rounded-full px-5 py-2 cursor-pointer hover:bg-accent-foreground hover:text-accent duration-200 transition-all max-lg:text-sm">Contato</button>
         </ContactDrawer>
       </div>
     </motion.nav>
@@ -98,7 +125,7 @@ const Tab = ({ children, href, setPosition }: { children: React.ReactNode; href:
         });
         console.log(width, (ref.current as HTMLElement).offsetLeft);
       }}
-      className="relative z-10 block text-accent-foreground/80 hover:text-accent-foreground transition-all duration-200 ease-in-out px-2" 
+      className="relative z-10 block text-accent-foreground/80 hover:text-accent-foreground transition-all duration-200 ease-in-out px-2 max-lg:text-sm" 
       href={href}
     >{children}</Link>
   )
