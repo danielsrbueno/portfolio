@@ -3,7 +3,7 @@ import ProfileImage from "@public/images/profile-image.webp";
 import { Fingerprint } from "lucide-react";
 import Link from "next/link";
 import { PulsatingButton } from "../magicui/pulsating-button";
-import TechText from "../global/tech-text";
+import TechText from "../shared/tech-text";
 import AnimatedContent from "../reactbits/AnimatedContent";
 
 export default function AboutSection() {
