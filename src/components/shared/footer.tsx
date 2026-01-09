@@ -38,7 +38,7 @@ export default function Footer() {
           .
         </p>
           <ContactDrawer>
-            <Button className="cursor-pointer rounded-full w-40 hover:bg-zinc-950 hover:text-accent-foreground transition-all ">
+            <Button className="cursor-pointer rounded-full w-40 hover:bg-background hover:text-accent-foreground transition-all hover:ring-2 hover:ring-neutral-800 flex items-center justify-center gap-2">
               <span className="relative flex size-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75"/>
                 <span className="relative inline-flex size-2 rounded-full bg-green-500" />
