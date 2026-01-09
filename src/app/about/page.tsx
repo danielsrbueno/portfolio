@@ -11,7 +11,7 @@ import AnimatedContent from "@/components/reactbits/AnimatedContent";
 export default function AboutPage() {
   return (
     <section className="h-full w-full relative">
-      <div className=" w-fit h-fit max-w-dvw mx-auto overflow-hidden -z-10">
+      <div className=" w-fit h-fit max-w-dvw mx-auto -z-10">
         <AuroraBackground className="bg-background absolute left-0 flex h-full w-full -z-10"><span /></AuroraBackground>
       </div>
       <section className="flex flex-col z-10 p-10 pt-32 max-w-6xl max-xl:px-2 2xl:max-w-7xl mx-auto">

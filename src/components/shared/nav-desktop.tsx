@@ -37,11 +37,12 @@ export default function NavbarDesktop() {
 
   const [currentLink, setCurrentLink] = useState(navLinks[0]);
   const pathname = usePathname();
+  const firstPath = "/" + pathname.split("/").filter(Boolean)[0];
 
   useEffect(() => {
-    setCurrentLink(navLinks.find(link => link.href === pathname) ?? navLinks[0]);
+    setCurrentLink(navLinks.find(link => link.href === firstPath) ?? navLinks[0]);
     setPosition({ left: currentLink?.left || 0, width: currentLink?.width || 0 });
-  }, [currentLink?.left, currentLink?.width, pathname]);
+  }, [currentLink?.left, currentLink?.width, firstPath]);
 
   return (
     <motion.nav
@@ -114,7 +115,7 @@ const Tab = ({ children, href, setPosition }: { children: React.ReactNode; href:
   const ref = useRef(null);
   return (
     <Link 
-      scroll
+      scroll={true}
       ref={ref}
       onMouseEnter={() => {
         if (!ref.current) return;

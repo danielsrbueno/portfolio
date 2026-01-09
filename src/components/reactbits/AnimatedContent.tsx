@@ -68,7 +68,8 @@ const AnimatedContent: React.FC<AnimatedContentProps> = ({
       [axis]: offset,
       scale,
       opacity: animateOpacity ? initialOpacity : 1,
-      visibility: 'visible'
+      visibility: 'visible',
+      filter: "blur(16px)",
     });
 
     const tl = gsap.timeline({
@@ -85,6 +86,7 @@ const AnimatedContent: React.FC<AnimatedContentProps> = ({
             delay: disappearAfter,
             duration: disappearDuration,
             ease: disappearEase,
+            filter: "blur(0px)",
             onComplete: () => onDisappearanceComplete?.()
           });
         }
@@ -96,7 +98,8 @@ const AnimatedContent: React.FC<AnimatedContentProps> = ({
       scale: 1,
       opacity: 1,
       duration,
-      ease
+      ease,
+      filter: "blur(0px)",
     });
 
     const st = ScrollTrigger.create({

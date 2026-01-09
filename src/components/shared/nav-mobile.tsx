@@ -68,7 +68,7 @@ const NavMobile = () => {
             transition={{ duration: 0.7 }}
             >
             <DockIcon key={key}>
-              <Link href={item.href} scroll aria-label={item.name} className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "size-12 rounded-full")}>{item.icon}</Link>
+              <Link href={item.href} scroll={true} aria-label={item.name} className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "size-12 rounded-full")}>{item.icon}</Link>
             </DockIcon>
           </motion.div>
         ))}
