@@ -12,6 +12,7 @@ export interface IProject {
   slug: string;
   icon: string;
   title: string;
+  summary: string;
   image: string;
   mobileImage: string;
   description: string;
@@ -29,6 +30,7 @@ export const projects = [
     slug: "flyra",
     icon: "https://res.cloudinary.com/dtvc1ejqk/image/upload/v1749691050/logo-mini-390x394_zm1jbb.png",
     title: "Flyra Drones",
+    summary: "Drones inteligentes para detecção de incêndios florestais",
     image:
       "https://res.cloudinary.com/dtvc1ejqk/image/upload/v1761695715/flyra-resized_wvkcdm.webp",
     mobileImage:
@@ -136,6 +138,7 @@ export const projects = [
     slug: "short-summary",
     icon: "https://res.cloudinary.com/dtvc1ejqk/image/upload/v1761694956/short-logo_qqjtnm.svg",
     title: "Short Summary",
+    summary: "Resumo de vídeos com Inteligência Artificial",
     image:
       "https://res.cloudinary.com/dtvc1ejqk/image/upload/v1761694956/short_fpd99h.webp",
     mobileImage:
@@ -202,6 +205,7 @@ export const projects = [
     slug: "ticket-generator",
     icon: "https://codingconf.netlify.app/favicon.ico",
     title: "Ticket Generator",
+    summary: "Gerador de ticket para o evento Coding Conf",
     image:
       "https://res.cloudinary.com/dtvc1ejqk/image/upload/v1761694958/ticket_kn9rcu.webp",
     mobileImage:
@@ -280,6 +284,7 @@ export const projects = [
     slug: "ds-jaragua",
     icon: "https://ds-jaragua.vercel.app/assets/logo-7e40ab17.svg",
     title: "DS Jaraguá",
+    summary: "Tudo sobre o curso de Desenvolvimento de Sistemas",
     image:
       "https://res.cloudinary.com/dtvc1ejqk/image/upload/v1761694959/ds_ffigxp.webp",
     mobileImage:

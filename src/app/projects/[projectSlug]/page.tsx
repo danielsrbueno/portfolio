@@ -74,7 +74,7 @@ export default function ProjectPage() {
         ) : (
             <>
               <motion.div 
-                className="w-dvw h-dvh flex items-center justify-center pb-[12dvh] flex-col md:flex-row " 
+                className="max-w-dvw h-dvh flex items-center justify-center pb-[12dvh] flex-col md:flex-row" 
                 style={{ background: `linear-gradient(to bottom, ${project?.theme}, #00000000)` }}
                 initial={{ opacity: 0, y: -10, filter: "blur(20px)" }}
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
@@ -130,7 +130,7 @@ export default function ProjectPage() {
                       alt={tech.name}
                       width={20}
                       height={20}
-                      className="w-4 h-4 sm:w-5 sm:h-5"
+                      className="w-5 h-5 sm:w-6 sm:h-6"
                     />
                     <span className="text-foreground font-mono font-bold tracking-tighter text-sm sm:text-base">
                       {tech.name}
