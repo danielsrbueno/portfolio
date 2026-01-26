@@ -9,7 +9,7 @@ import AnimatedContent from "../reactbits/AnimatedContent";
 export default function AboutSection() {
   return (
     <AnimatedContent delay={0.3} distance={100}>
-      <section className="max-w-dvw flex flex-col z-10 bg-accent-foreground text-accent selection:bg-background selection:text-accent-foreground text-base py-10 sm:text-lg sm:p-10">
+      <section className="max-w-dvw flex flex-col z-10 bg-accent-foreground text-accent selection:bg-background selection:text-accent-foreground text-base py-10 sm:text-lg sm:p-10 overflow-x-hidden">
         <AnimatedContent delay={0.5}>
           <h1 className="text-4xl font-black font-serif italic px-6">Um pouco sobre mim...</h1>
         </AnimatedContent>

@@ -9,7 +9,7 @@ import CopyButton from "./copy-button";
 
 export default function HeroSection () {
   return (
-    <section className="w-full h-dvh relative flex flex-col justify-center items-center z-10 max-w-6xl max-sm:px-4 max-xl:px-2 2xl:max-w-7xl mx-auto">
+    <section className="w-full h-dvh relative flex flex-col justify-center items-center z-10 max-w-6xl max-sm:px-4 max-xl:px-2 2xl:max-w-7xl mx-auto overflow-x-hidden">
       <div className="absolute inset-0 min-w-full min-h-full -z-0">
         <Particles
           className="min-w-full h-screen"
