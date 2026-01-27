@@ -16,7 +16,6 @@ export function TechCardGrid() {
               <AnimatedContent
                 key={tech.name}
                 delay={0.6 + idx * 0.2}
-                direction="horizontal"
                 ease="power3.out"
                 disappearEase="power3.in"
                 animateOpacity
