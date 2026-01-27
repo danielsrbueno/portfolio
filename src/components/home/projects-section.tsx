@@ -6,7 +6,7 @@ import { CircleEllipsis } from "lucide-react"
 
 export default function ProjectsSection() { 
   return (
-    <section className="w-full">
+    <section className="max-w-dvw w-full">
       <AnimatedContent>
         <h1 className="pl-6 text-4xl font-black font-serif italic sm:text-5xl sm:pl-32">Projetos</h1>
         <p className="pl-8 text-lg text-secondary-foreground/30 font-mono tracking-tighter font-bold mb-6 sm:pl-36 sm:mb-10">Where I showcase my skills</p>
