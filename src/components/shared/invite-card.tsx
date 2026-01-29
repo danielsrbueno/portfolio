@@ -18,14 +18,6 @@ export default function InviteCard({className}: {className?: string}) {
             interactive={false}
           />
         </div>
-        <div className="relative w-full h-full overflow-hidden rounded-2xl opacity-80 saturate-70 blur-2xl max-[640px]:-mt-[40rem] -mt-[30rem] -z-50">
-          <LiquidChrome
-            baseColor={[0.1, 0.0, 0.5]}
-            speed={0.1}
-            amplitude={0.3}
-            interactive={false}
-          />
-        </div>
         <div className="mx-auto h-min bg-black/20 backdrop-blur-md max-sm:w-[90%] max-lg:w-[80%] rounded-xl text-center absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 p-8 md:p-10">
           <h2 className="text-2xl font-bold mb-6 lg:text-3xl">
             Entre em contato comigo!
