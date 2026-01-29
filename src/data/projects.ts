@@ -130,7 +130,7 @@ export const projects = [
       {
         type: "paragraph",
         content:
-          "Eu e meu amigo Michel Freitas tomamos a frente do desenvolvimento do sistema completo, sendo que fui responsável principalmente pelo frontend web/mobile/desktop e por parte do backend.",
+          "Eu fui responsável principalmente pelo desenvolvimento do website institucional, pelo desevenvolvimento do app mobile/desktop e por parte do backend.",
       },
     ] as const,
   },
