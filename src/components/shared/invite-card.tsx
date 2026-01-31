@@ -10,7 +10,7 @@ export default function InviteCard({className}: {className?: string}) {
     <AnimatedContent delay={0.3} distance={100}>
       <section className={`py-20 rounded-2xl h-[40rem] max-w-6xl max-sm:h-[50rem] relative w-11/12 sm:w-10/12 mx-auto ${className}`}>
         <SpinningText duration={20} radius={7} className="w-8 font-mono translate-3.5 md:translate-4 md:w-10">Open to Work • Open to Work •</SpinningText>
-        <div className="relative w-full h-full overflow-hidden rounded-2xl grayscale-25 saturate-70">
+        <div className="relative w-full h-full overflow-hidden rounded-2xl">
           <LiquidChrome
             baseColor={[0.1, 0.0, 0.5]}
             speed={0.1}
