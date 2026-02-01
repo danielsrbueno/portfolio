@@ -37,7 +37,7 @@ export const projects = [
       "https://res.cloudinary.com/dtvc1ejqk/image/upload/v1767908678/flyra-mobile_xdvxas.png",
     description:
       "A Flyra é o meu projeto de TCC. Sou responsável pelo desenvolvimento do site institucional, do aplicativo mobile e do backend central do sistema. O objetivo do projeto é criar drones embarcados com IA capazes de detectar incêndios florestais ainda em seu estágio inicial.",
-    link: "https://flyra.tech",
+    link: "https://flyra.danbueno.com",
     repository: "https://github.com/Flyra-Drones",
     tags: [
       {
