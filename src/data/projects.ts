@@ -112,7 +112,22 @@ export const projects = [
       {
         type: "paragraph",
         content:
-          "A Flyra é meu projeto de TCC em conjunto com outros 9 colegas, desenvolvemos um drone equipado com inteligência artificial que ficará responsável por identificar, relatar, e prevenir incêndios (em florestas ou terrenos particulares, como fazendas). Contamos com um sistema completo e multiplataforma (aplicativos mobile e desktop, atendendo Windows, Linux, MacOS, Android e iOS), onde podemos acessar relatórios, informações do drone em tempo real, receber avisos, entre outros.",
+          "A Flyra é uma solução tecnológica baseada em drones equipados com Inteligência Artificial, desenvolvida para identificação, monitoramento e prevenção de incêndios em áreas florestais e propriedades privadas de grande extensão, como fazendas e terrenos rurais. O projeto integra visão computacional, sistemas embarcados e comunicação em tempo real, formando um ecossistema completo de monitoramento inteligente e resposta preventiva.",
+      },
+      {
+        type: "paragraph",
+        content:
+          "A arquitetura da solução é composta por um sistema embarcado baseado em Raspberry Pi 5, responsável pelo processamento local das imagens captadas pela câmera do drone. A Inteligência Artificial é executada diretamente no dispositivo (edge computing), permitindo detecção de focos de incêndio com baixa latência e reduzindo a dependência de conectividade constante com servidores externos. O sistema também integra sensores ambientais, como o BME280, utilizado para coleta de dados de temperatura e umidade, e o módulo GPS NEO-6M, responsável pela geolocalização precisa do drone em operação.",
+      },
+      {
+        type: "paragraph",
+        content:
+          "A comunicação entre o drone e a plataforma de monitoramento é estruturada por meio de uma arquitetura baseada em mensageria assíncrona e conexão bidirecional em tempo real, garantindo transmissão estável de dados, envio de alertas automáticos e acesso ao stream de vídeo ao vivo. O sistema inclui mecanismos de reconexão automática e tolerância a falhas de rede, assegurando maior confiabilidade em ambientes com instabilidade de sinal.",
+      },
+      {
+        type: "paragraph",
+        content:
+          "A solução é complementada por uma plataforma multiplataforma compatível com Windows, Linux, macOS, Android e iOS, permitindo monitoramento em tempo real, acesso a relatórios, visualização de dados ambientais e acompanhamento operacional do drone. Dessa forma, a Flyra se posiciona como uma solução integrada de detecção precoce e apoio à tomada de decisão, combinando processamento embarcado, comunicação eficiente e análise inteligente para aumentar a capacidade de resposta diante de incêndios.",
       },
       {
         type: "heading",
@@ -130,7 +145,22 @@ export const projects = [
       {
         type: "paragraph",
         content:
-          "Eu fui responsável principalmente pelo desenvolvimento do website institucional, pelo desevenvolvimento do app mobile/desktop e por parte do backend.",
+          "Atuei principalmente no desenvolvimento do site institucional com React.js, Next.js, TypeScript e TailwindCSS.",
+      },
+      {
+        type: "paragraph",
+        content:
+          "Desenvolvi o backend com Node.js, NestJS, TypeScript, Prisma ORM, MongoDB e Redis, aplicando Domain-Driven Design, princípios SOLID e arquitetura limpa. Também fui responsável por funcionalidades como integração de organizações, equipes e outras tarefas.",
+      },
+      {
+        type: "paragraph",
+        content:
+          "Contribuí no aplicativo desktop/mobile desenvolvido com Tauri e integração em Rust, com foco na responsividade para dispositivos móveis e integração de equipes e organizações.",
+      },
+      {
+        type: "paragraph",
+        content:
+          "Automatizei o build em APK do aplicativo mobile, permitindo mais agilidade nesse processo.",
       },
     ] as const,
   },
@@ -278,7 +308,7 @@ export const projects = [
         content:
           "Durante o desenvolvimento do Ticket Generator, aprendi a manipular formulários em React utilizando React Hook Form, o que facilitou a gestão do estado do formulário e a validação dos dados com Zod. Além disso, adquiri conhecimentos sobre como integrar serviços de envio de email automático utilizando EmailJs. Este projeto também me permitiu aprofundar meus conhecimentos em Next.js e Express, explorando suas funcionalidades para criar uma aplicação web moderna e responsiva.",
       },
-    ],
+    ] as const,
   },
   {
     slug: "ds-jaragua",
