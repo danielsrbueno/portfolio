@@ -10,7 +10,7 @@ import { LightRays } from "@/components/magicui/light-rays"
 export default function ProjectsPage() { 
   return (
     <>
-      <section className="min-h-dvh pt-24 max-xl:px-2 2xl:px-20 mx-auto border-x-2 overflow-x-hidden">
+      <section className="min-h-dvh pt-24 max-xl:px-2 2xl:px-20 mx-auto overflow-x-hidden">
         <LightRays speed={5} />
         <AnimatedContent delay={0.5} className="w-full flex flex-col items-center justify-center mb-10 h-[40dvh]">
           <h2 className="text-4xl font-black font-serif italic max-sm:px-4 sm:text-5xl sm:mt-0">Meus Projetos</h2>
