@@ -1,7 +1,7 @@
 import { InteractiveHoverButton } from "../magicui/interactive-hover-button";
 import { SpinningText } from "../magicui/spinning-text";
 import AnimatedContent from "../reactbits/AnimatedContent";
-import LiquidChrome from "../reactbits/LiquidChrome/LiquidChrome";
+import Grainient from "../reactbits/Grainient/Grainient";
 import Magnet from "../ui/magnetic-button";
 import ContactDrawer from "./contact-drawer";
 
@@ -11,11 +11,29 @@ export default function InviteCard({className}: {className?: string}) {
       <section className={`py-20 rounded-2xl h-[40rem] max-w-6xl max-sm:h-[50rem] relative w-11/12 sm:w-10/12 mx-auto ${className}`}>
         <SpinningText duration={20} radius={7} className="w-8 font-mono translate-3.5 md:translate-4 md:w-10">Open to Work • Open to Work •</SpinningText>
         <div className="relative w-full h-full overflow-hidden rounded-2xl">
-          <LiquidChrome
-            baseColor={[0.1, 0.0, 0.5]}
-            speed={0.1}
-            amplitude={0.3}
-            interactive={false}
+          <Grainient
+            color1="#9f1239"
+            color2="#101010"
+            color3="#38bdf8"
+            timeSpeed={0.4}
+            colorBalance={-0.04}
+            warpStrength={1}
+            warpFrequency={5}
+            warpSpeed={2}
+            warpAmplitude={50}
+            blendAngle={0}
+            blendSoftness={0.05}
+            rotationAmount={500}
+            noiseScale={4}
+            grainAmount={0.1}
+            grainScale={2}
+            grainAnimated={false}
+            contrast={1.5}
+            gamma={1}
+            saturation={1}
+            centerX={0}
+            centerY={0}
+            zoom={0.9}
           />
         </div>
         <div className="mx-auto h-min bg-black/20 backdrop-blur-md max-sm:w-[90%] max-lg:w-[80%] rounded-xl text-center absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 p-8 md:p-10">
