@@ -97,9 +97,13 @@ export default function ProjectPage() {
                     <h1 className="font-black font-mono text-5xl drop-shadow-lg 2xl:text-7xl">{project.title}</h1>
                   </span>
                   <div className="w-full flex flex-row items-center gap-2 flex-wrap justify-center sm:gap-4 sm:mt-0 sm:pb-10 sm:px-10 sm:flex-nowrap md:px-4">
-                    <Link href={project.link} target="_blank" rel="noopener noreferrer">
-                      <Button className="cursor-pointer relative overflow-hidden transition-all duration-300 hover:bg-background hover:text-accent-foreground hover:ring-2 hover:ring-neutral-800 hover:ring-offset-2"><SquareArrowOutUpRight /> Visitar projeto</Button>
-                    </Link>
+                    {
+                      project.link && (
+                        <Link href={project.link} target="_blank" rel="noopener noreferrer">
+                          <Button className="cursor-pointer relative overflow-hidden transition-all duration-300 hover:bg-background hover:text-accent-foreground hover:ring-2 hover:ring-neutral-800 hover:ring-offset-2"><SquareArrowOutUpRight /> Visitar projeto</Button>
+                        </Link>
+                      )
+                    }
                     <Link href={project.repository} target="_blank" rel="noopener noreferrer">
                       <Button className="cursor-pointer relative overflow-hidden transition-all duration-300 hover:bg-background hover:text-accent-foreground hover:ring-2 hover:ring-neutral-800 hover:ring-offset-2"><Github /> Ver repositório</Button>
                     </Link>
@@ -111,7 +115,11 @@ export default function ProjectPage() {
                   animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                   transition={{ type: "spring", stiffness: 100, damping: 20, delay: 1.8 }}
                 >
-                  <Iphone className="min-h-[380px] max-h-[400px] mt-16 z-10 drop-shadow-lg max-sm:mt-0" src={project.mobileImage}></Iphone>
+                  {
+                    project.mobileImage && (
+                      <Iphone className="min-h-[380px] max-h-[400px] mt-16 z-10 drop-shadow-lg max-sm:mt-0" src={project.mobileImage}></Iphone>
+                    )
+                  }
                   <Safari className="min-h-[420px] relative -left-20 -z-0 drop-shadow-lg max-lg:hidden" url={project.link} imageSrc={project.image} />
                 </motion.div>
               </motion.div>
