@@ -165,14 +165,118 @@ export const projects = [
     ] as const,
   },
   {
+    slug: "fye-finance-tracker",
+    icon: "https://res.cloudinary.com/dtvc1ejqk/image/upload/v1780232087/fye-logo_ghwmuc.svg",
+    title: "Fye Finance Tracker",
+    summary: "Sistema web de gestão financeira pessoal com IA integrada",
+    image: "https://res.cloudinary.com/dtvc1ejqk/image/upload/v1780233109/hero-print_gtot3y-cropped.png",
+    description:
+      "O Fye (Fuel Your Economy) Finance Tracker é meu projeto semestral individual na São Paulo Tech School. Sou responsável pelo desenvolvimento completo do sistema, do frontend ao backend. O objetivo é oferecer uma aplicação web prática para registro e visualização de finanças pessoais, com dashboard interativo, KPIs dinâmicos e um chatbot com IA capaz de cadastrar transações por linguagem natural.",
+    repository: "https://github.com/danielsrbueno/fye-finance-tracker",
+    tags: [
+      {
+        name: "HTML",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-plain.svg",
+      },
+      {
+        name: "CSS",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-plain.svg",
+      },
+      {
+        name: "JavaScript",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-plain.svg",
+      },
+      {
+        name: "Node.js",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-plain.svg",
+      },
+      {
+        name: "Express",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg",
+      },
+      { 
+        name: "MySQL", 
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" 
+      },
+      {
+        name: "GitHub",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg",
+      },
+      { 
+        name: "Git", 
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-plain.svg" 
+      },
+    ],
+    date: "Abril, 2026 - Maio, 2026",
+    theme: "#ea580c",
+    filters: ["Fullstack", "Web"],
+    content: [
+      {
+        type: "heading",
+        content: "O que é o Fye?",
+      },
+      {
+        type: "paragraph",
+        content:
+          "O Fye Finance Tracker é uma aplicação web completa de gestão financeira pessoal desenvolvida como projeto individual semestral na São Paulo Tech School. O nome Fye é um acrônimo de Fuel Your Economy (Impulsione a Sua Economia) e reflete o propósito central do projeto: oferecer uma ferramenta acessível e prática para que qualquer pessoa consiga visualizar, organizar e controlar suas finanças de forma clara.",
+      },
+      {
+        type: "paragraph",
+        content:
+          "O projeto nasceu de uma dor real: a falta de um software simples e visualmente agradável para acompanhar receitas, despesas e investimentos no dia a dia. A solução é um MVP funcional com dashboard interativo, filtros mensais, gráficos em tempo real e um sistema de chatbot integrado à API do Google Gemini, capaz de interpretar descrições em linguagem natural e cadastrar transações automaticamente.",
+      },
+      {
+        type: "paragraph",
+        content:
+          "A aplicação conta com landing page institucional, sistema de cadastro e autenticação, página de transações com edição inline, gerenciamento de categorias e um dashboard com 5 KPIs dinâmicos — receita, gastos, investimentos, saldo e um índice de saúde financeira calculado por fórmula própria — além de 4 gráficos, incluindo um heatmap de calendário mensal para visualização da movimentação diária.",
+      },
+      {
+        type: "heading",
+        content: "Arquitetura e tecnologias",
+      },
+      {
+        type: "paragraph",
+        content:
+          "O backend segue o padrão MVC com Node.js e Express.js, separando controllers, models e routes. O banco de dados MySQL roda em uma máquina virtual Lubuntu via VirtualBox, com redirecionamento de portas, simulando um ambiente de servidor isolado. A comunicação entre cliente e servidor acontece por requisições HTTP REST, com as respostas em JSON.",
+      },
+      {
+        type: "paragraph",
+        content:
+          "O frontend foi desenvolvido em HTML, CSS e JavaScript puro, sem frameworks, com design system próprio baseado em variáveis CSS. A interface utiliza as bibliotecas Chart.js para os gráficos e Phosphor Icons para os ícones. O chatbot consome a API do Google Gemini 2.5 Flash via backend, que processa o input do usuário e retorna uma transação estruturada em JSON pronta para ser salva no banco.",
+      },
+      {
+        type: "heading",
+        content: "Desafios",
+      },
+      {
+        type: "paragraph",
+        content:
+          "O maior desafio do Fye foi trabalhar fora da minha zona de conforto. Minha stack principal é React, Tailwind e NestJS — e o projeto exigiu exatamente o oposto: Express.js com HTML, CSS e JavaScript puro, manipulando o DOM diretamente sem nenhum framework ou biblioteca de componentes. Tudo que eu normalmente resolvo com JSX, hooks e classes utilitárias do Tailwind precisou ser feito na mão, desde a renderização dinâmica de listas até a gestão de estado local com variáveis globais.",
+      },
+      {
+        type: "paragraph",
+        content:
+          "No frontend, senti muito a ausência de um sistema de componentes. Replicar a sidebar, os estilos dos cards e os padrões visuais em cada página separadamente foi trabalhoso e me fez entender na prática o valor real que frameworks como React entregam — não só em produtividade, mas em organização e manutenibilidade do código.",
+      },
+      {
+        type: "paragraph",
+        content:
+          "No backend, a maior dificuldade foi a configuração da infraestrutura. Um dos requisitos do projeto era rodar o MySQL Server dentro de uma máquina virtual Lubuntu via VirtualBox. O problema: meu computador tem arquitetura ARM64 (Apple Silicon) e não existe uma imagem oficial do Lubuntu compatível com esse processador. Para cumprir o requisito sem abrir mão do critério, precisei de uma solução alternativa: configurar o banco de dados em outra máquina física disponível na minha casa.",
+      },
+      {
+        type: "paragraph",
+        content:
+          "Isso me forçou a aprender SSH. Como nunca havia usado antes, precisei entender como configurar o servidor SSH na máquina remota, estabelecer a conexão e configurar o MySQL Server inteiramente pela linha de comando. Em seguida, configurei a comunicação entre as duas máquinas via rede local, ajustando as permissões do MySQL para aceitar conexões externas e apontando as variáveis de ambiente da aplicação para o IP correto.",
+      },
+    ] as const,
+  },
+  {
     slug: "short-summary",
     icon: "https://res.cloudinary.com/dtvc1ejqk/image/upload/v1761694956/short-logo_qqjtnm.svg",
     title: "Short Summary",
     summary: "Resumo de vídeos com Inteligência Artificial",
     image:
       "https://res.cloudinary.com/dtvc1ejqk/image/upload/v1761694956/short_fpd99h.webp",
-    mobileImage:
-      "https://res.cloudinary.com/dtvc1ejqk/image/upload/v1761694956/short_fpd99h.webp",  
     description:
       "O Short Summary permite ao usuário visualizar um resumo do vídeo sem precisar assisti-lo, utilizando inteligência artificial para extrair o texto e criar o resumo. Essa foi minha primeira experiência com Express, a qual me proporcionou muitos aprendizados sobre NodeJS.",
     link: "https://short-summary-nu.vercel.app",
