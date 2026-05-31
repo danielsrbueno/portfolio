@@ -45,6 +45,8 @@ export default function ProjectPage() {
           (tag): tag is NonNullable<typeof tag> => tag !== undefined
         ),
         content: projectFind.content as readonly IContent[],
+        mobileImage: projectFind.mobileImage || "",
+        link: projectFind.link || "",
       });
 
       const techsResolved = await Promise.all(
