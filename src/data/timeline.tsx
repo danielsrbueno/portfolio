@@ -24,7 +24,7 @@ export const timelineItemData: ITimelineItemProps[] = [
     id: 3,
     title: "Explorando e construindo na prática",
     description:
-      "Em 2023, mergulhei de vez nos estudos e projetos pessoais. Aprendi React com Vite, utilizei Tailwind CSS e comecei a ganhar mais confiança no frontend. Também participei de hackathons e da minha primeira Olimpíada Brasileira de Informática (OBI), avançando até a fase estadual. Na Etec, tive contato com bancos de dados relacionais como MySQL e desenvolvi backends usando C# com ASP.NET.",
+      "Em 2023, mergulhei de vez nos estudos e projetos pessoais. Aprendi React com Vite, utilizei Tailwind CSS e comecei a ganhar mais confiança no frontend. Também participei de hackathons e da minha primeira Olimpíada Brasileira de Informática (OBI), avançando até a fase estadual. Na Etec, tive contato com bancos de dados relacionais como MySQL e desenvolvi backends usando C# com .NET.",
     image: "https://res.cloudinary.com/dtvc1ejqk/image/upload/v1767278774/ds_rxjjy0.webp",
   },
   {
