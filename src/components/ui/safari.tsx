@@ -2,7 +2,7 @@ import type { HTMLAttributes } from "react"
 import Image from "next/image"
 
 const SAFARI_WIDTH = 1203
-const SAFARI_HEIGHT = 753
+const SAFARI_HEIGHT = 800
 const SCREEN_X = 1
 const SCREEN_Y = 52
 const SCREEN_WIDTH = 1200
@@ -55,7 +55,7 @@ export function Safari({
           }}
         >
           <video
-            className="block size-full object-cover"
+            className="block size-full object-cover rounded-b-md"
             src={videoSrc}
             autoPlay
             loop
@@ -73,8 +73,8 @@ export function Safari({
             left: `${LEFT_PCT}%`,
             top: `${TOP_PCT}%`,
             width: `${WIDTH_PCT}%`,
-            height: `${HEIGHT_PCT - 2}%`,
-            borderRadius: "0 0 11px 11px",
+            height: `${HEIGHT_PCT}%`,
+            borderRadius: "0 0 6px 6px",
           }}
         >
           <Image
