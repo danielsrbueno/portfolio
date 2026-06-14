@@ -23,6 +23,7 @@ export interface IProject {
   theme: string;
   filters: string[];
   content: readonly IContent[];
+  video?: string;
 }
 
 export const projects = [
@@ -31,6 +32,8 @@ export const projects = [
     icon: "https://res.cloudinary.com/dtvc1ejqk/image/upload/v1749691050/logo-mini-390x394_zm1jbb.png",
     title: "Flyra Drones",
     summary: "Drones inteligentes para detecção de incêndios florestais",
+    video: 
+      "https://res.cloudinary.com/dtvc1ejqk/video/upload/v1781474886/VID-20250828-WA0028_d3ieln.mp4",
     image:
       "https://res.cloudinary.com/dtvc1ejqk/image/upload/v1761695715/flyra-resized_wvkcdm.webp",
     mobileImage:
@@ -103,7 +106,7 @@ export const projects = [
     ],
     date: "Outubro, 2024 - Dezembro, 2025",
     theme: "#5284e0",
-    filters: ["Fullstack", "Web", "Desktop", "Mobile"],
+    filters: ["Fullstack", "Web", "Desktop", "Mobile", "IoT"],
     content: [
       {
         type: "heading",
@@ -267,6 +270,117 @@ export const projects = [
         type: "paragraph",
         content:
           "Isso me forçou a aprender SSH. Como nunca havia usado antes, precisei entender como configurar o servidor SSH na máquina remota, estabelecer a conexão e configurar o MySQL Server inteiramente pela linha de comando. Em seguida, configurei a comunicação entre as duas máquinas via rede local, ajustando as permissões do MySQL para aceitar conexões externas e apontando as variáveis de ambiente da aplicação para o IP correto.",
+      },
+    ] as const,
+  },
+  {
+    slug: "composteco",
+    icon: "https://res.cloudinary.com/dtvc1ejqk/image/upload/v1781468812/logo-simple_s6w2wc.svg",
+    title: "CompostEco",
+    summary: "Sistema IoT de monitoramento de vermicomposteiras em tempo real",
+    video: 
+      "https://res.cloudinary.com/dtvc1ejqk/video/upload/v1781475743/cursorful-video-1781474482612_1_xccnyv.mp4",
+    image: "https://res.cloudinary.com/dtvc1ejqk/image/upload/v1781468399/composteco-print_pydlmf.png",
+    description:
+      "O CompostEco é meu projeto semestral em grupo na São Paulo Tech School, desenvolvido com mais 5 colegas. Sou responsável pelo desenvolvimento do backend com Node.js e Express, rotas REST, integração com banco de dados MySQL e parte do frontend da dashboard. O objetivo é monitorar temperatura e umidade de composteiras de vermicompostagem via Arduino, exibindo os dados em uma dashboard web interativa com alertas automáticos.",
+    repository: "https://github.com/orgs/CompostECO/repositories",
+    tags: [
+      {
+        name: "HTML",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-plain.svg",
+      },
+      {
+        name: "CSS",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-plain.svg",
+      },
+      {
+        name: "JavaScript",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-plain.svg",
+      },
+      {
+        name: "Node.js",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-plain.svg",
+      },
+      {
+        name: "Express",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg",
+      },
+      {
+        name: "MySQL",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg",
+      },
+      {
+        name: "Arduino",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/arduino/arduino-original.svg",
+      },
+      {
+        name: "Chart.js",
+        icon: "https://www.chartjs.org/img/chartjs-logo.svg",
+      },
+      {
+        name: "GitHub",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg",
+      },
+      {
+        name: "Git",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-plain.svg",
+      },
+    ],
+    date: "Março, 2026 - Junho, 2026",
+    theme: "#65a30d",
+    filters: ["Fullstack", "Web", "IoT"],
+    content: [
+      {
+        type: "heading",
+        content: "O que é o CompostEco?",
+      },
+      {
+        type: "paragraph",
+        content:
+          "O CompostEco é meu primeiro projeto semestral em grupo na São Paulo Tech School,desenvolvido em uma equipe de 6 integrantes. O projeto consistiu no desenvolvimento de uma solução IoT para monitoramento em tempo real de composteiras de vermicompostagem. O sistema captura temperatura e umidade via sensores DHT11 conectados a um Arduino UNO, transmite os dados para um banco de dados MySQL e os exibe em uma dashboard web interativa com gráficos e alertas automáticos.",
+      },
+      {
+        type: "paragraph",
+        content:
+          "O projeto nasceu de um problema real do agronegócio brasileiro: minhocas são extremamente sensíveis a variações de temperatura e umidade, e sem monitoramento contínuo, o processo de vermicompostagem se torna ineficiente ou inviável. A CompostEco resolve esse problema com uma interface web acessível e dados em tempo real para tomada de decisão do produtor.",
+      },
+      {
+        type: "paragraph",
+        content:
+          "A arquitetura é dividida em três camadas: o hardware (Arduino UNO + sensor DHT11 + protoboard) que atua em conjunto com o backend que envia os dados capturados ao banco de dados, o backend web que atua na mesma máquina do MySQL Server, em Node.js com Express seguindo o padrão MVC — com rotas REST organizadas por recurso, controllers e models — e o frontend em HTML, CSS e JavaScript puro com Chart.js para os gráficos de linha.",
+      },
+      {
+        type: "paragraph",
+        content:
+          "A dashboard conta com painel de visão geral por produtor, tela individual por composteira com KPIs de índice de saúde, taxa de estabilidade, temperatura e umidade atuais, gráficos por hora, dia, semana e mês, histórico de detecções com filtro por período, sistema de alertas com quatro níveis de prioridade (normal, moderada, alta e urgente) e painel administrativo para gestão de composteiras, sensores e códigos de ativação, além do acesso ao BobAI, uma inteligencia arficial (Google Gemini 2.5 Flash) para auxiliar o suporte ao cliente.",
+      },
+      {
+        type: "heading",
+        content: "Atuações",
+      },
+      {
+        type: "paragraph",
+        content:
+          "Dentre minhas principais atuações estão o desenvolvimento do banco de dados, algumas rotas do backend como o sistema de alertas, autenticação de usuário, página de composteira e códigos de ativação, integração com o chatbot, diagrama técnico do projeto, frontend do site institucional e maior parte do dashboard.",
+      },
+      {
+        type: "paragraph",
+        content:
+          "Além da parte técnica, também tive o papel de Scrum Master, sendo responsável pela condução das dailies, sprint plannings e retrospectivas, ata de reuniões, organização do Trello e do gráfico de Burndown do projeto. Também tive a função de Tech Lead, por mais que a stack do projeto tenha sido determinada pela faculdade, eram tecnologias com as quais eu já possuía experiência prévia, então desempenhei o papel de auxiliar meus colegas de equipe no desenvolvimento de suas tasks.",
+      },
+      {
+        type: "heading",
+        content: "Desafios",
+      },
+      {
+        type: "paragraph",
+        content:
+          "Assim como citei logo acima, meu principal desafio foi esse papel de liderança e organização da equipe, responsabilidade que eu nunca havia assumido em uma equipe — especialmente com seis integrantes. Apesar das dificuldades, acredito que eu tenha conseguido desempenhar um bom papel e essa experiência foi riquíssima para meu desenvolvimento e amadurecimento profissional.",
+      },
+      {
+        type: "paragraph",
+        content:
+          "Outro desafio foi o próprio tema do projeto, o qual exigiu uma pesquisa aprofundada sobre o processo de vermicompostagem para entender quais dados seriam relevantes para os produtores e como apresentá-los de forma clara e útil.",
       },
     ] as const,
   },
