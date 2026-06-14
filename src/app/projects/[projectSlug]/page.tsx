@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { projects, IProject, IContent } from "@/data/projects";
 import { Safari } from "@/components/ui/safari";
-import { Iphone } from "@/components/ui/iphone";
+// import { Iphone } from "@/components/ui/iphone";
 import { Calendar, Github, SquareArrowOutUpRight } from "lucide-react";
 import { Techs, ITech } from "@/data/techs";
 import { Separator } from "@/components/ui/separator";
@@ -117,12 +117,12 @@ export default function ProjectPage() {
                   animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                   transition={{ type: "spring", stiffness: 100, damping: 20, delay: 1.8 }}
                 >
-                  {
+                  {/* {
                     project.mobileImage && (
                       <Iphone className="min-h-[380px] max-h-[400px] mt-16 z-10 drop-shadow-lg max-sm:mt-0" src={project.mobileImage}></Iphone>
                     )
-                  }
-                  <Safari className="min-h-[420px] relative -left-20 -z-0 drop-shadow-lg max-lg:hidden" url={project.link} imageSrc={project.image} />
+                  } */}
+                  <Safari className="min-h-[420px] relative -left-20 -z-0 drop-shadow-lg max-lg:hidden" url={project.link} imageSrc={project.image} videoSrc={project.video} />
                 </motion.div>
               </motion.div>
               <motion.div 
