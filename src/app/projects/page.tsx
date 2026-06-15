@@ -20,7 +20,7 @@ export default function ProjectsPage() {
           {projects.map((project, index) => (
             <AnimatedContent 
               key={index}
-              delay={0.2 + index * 0.5}
+              delay={0.3 + index * 0.15}
               duration={0.8}
             >
               <div className={`flex flex-col ${index%2 != 0 ? "xl:mt-[5%]" : "xl:-mt-[10%]"}`} >
