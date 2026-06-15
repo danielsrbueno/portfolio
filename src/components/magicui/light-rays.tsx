@@ -122,7 +122,7 @@ export function LightRays({
       <div className="absolute inset-0 overflow-hidden">
         <div
           aria-hidden
-          className="absolute inset-0 opacity-60"
+          className="absolute inset-0 opacity-60 overflow-hidden"
           style={
             {
               background:
@@ -132,7 +132,7 @@ export function LightRays({
         />
         <div
           aria-hidden
-          className="absolute inset-0 opacity-60"
+          className="absolute inset-0 opacity-60 overflow-hidden"
           style={
             {
               background:
