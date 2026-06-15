@@ -4,7 +4,7 @@ export interface ProjectTag {
 }
 
 export interface IContent {
-  type: "heading" | "paragraph" | "image" | "code";
+  type: "heading" | "paragraph" | "image" | "code" | "caption";
   content: string;
 }
 
@@ -348,6 +348,14 @@ export const projects = [
         type: "paragraph",
         content:
           "A arquitetura é dividida em três camadas: o hardware (Arduino UNO R3 + sensor DHT11 + protoboard) que atua em conjunto com o backend que envia os dados capturados ao banco de dados, o backend web que é executado na mesma máquina do MySQL Server, em Node.js com Express seguindo o padrão MVC — com rotas REST organizadas por recurso, controllers e models — e o frontend em HTML, CSS e JavaScript puro com Chart.js para os gráficos de linha.",
+      },
+      {
+        type: "image",
+        content: "https://res.cloudinary.com/dtvc1ejqk/image/upload/v1781534302/diagrama-tecnico-composteco.excalidraw_v1ldo3.png",
+      },
+      {
+        type: "caption",
+        content: "Diagrama técnico do projeto",
       },
       {
         type: "paragraph",
