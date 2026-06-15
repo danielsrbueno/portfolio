@@ -15,12 +15,12 @@ export function TechCardGrid() {
             {group.items.map((tech) => (
               <AnimatedContent
                 key={tech.name}
-                delay={0.6 + idx * 0.2}
+                delay={0.3 + idx * 0.1}
                 ease="power3.out"
                 disappearEase="power3.in"
                 animateOpacity
                 distance={120}
-                duration={0.8}
+                duration={1}
               >
                 <div className="flex items-center gap-1.5 bg-secondary/50 shadow px-2 py-1.5 rounded-lg border border-secondary hover:border-primary hover:scale-[103%] transition-all sm:rounded-xl sm:py-2 sm:px-3">
                   <Image
