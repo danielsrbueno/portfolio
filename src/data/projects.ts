@@ -337,7 +337,7 @@ export const projects = [
       {
         type: "paragraph",
         content:
-          "O CompostEco é meu primeiro projeto semestral em grupo na São Paulo Tech School,desenvolvido em uma equipe de 6 integrantes. O projeto consistiu no desenvolvimento de uma solução IoT para monitoramento em tempo real de composteiras de vermicompostagem. O sistema captura temperatura e umidade via sensores DHT11 conectados a um Arduino UNO, transmite os dados para um banco de dados MySQL e os exibe em uma dashboard web interativa com gráficos e alertas automáticos.",
+          "O CompostEco é meu primeiro projeto semestral em grupo na São Paulo Tech School, desenvolvido em uma equipe de 6 integrantes. O projeto consistiu no desenvolvimento de uma solução IoT para monitoramento em tempo real de composteiras de vermicompostagem. O sistema captura temperatura e umidade via sensores DHT11 conectados a um Arduino UNO, transmite os dados para um banco de dados MySQL e os exibe em uma dashboard web interativa com gráficos e alertas automáticos.",
       },
       {
         type: "paragraph",
@@ -347,7 +347,7 @@ export const projects = [
       {
         type: "paragraph",
         content:
-          "A arquitetura é dividida em três camadas: o hardware (Arduino UNO + sensor DHT11 + protoboard) que atua em conjunto com o backend que envia os dados capturados ao banco de dados, o backend web que atua na mesma máquina do MySQL Server, em Node.js com Express seguindo o padrão MVC — com rotas REST organizadas por recurso, controllers e models — e o frontend em HTML, CSS e JavaScript puro com Chart.js para os gráficos de linha.",
+          "A arquitetura é dividida em três camadas: o hardware (Arduino UNO R3 + sensor DHT11 + protoboard) que atua em conjunto com o backend que envia os dados capturados ao banco de dados, o backend web que é executado na mesma máquina do MySQL Server, em Node.js com Express seguindo o padrão MVC — com rotas REST organizadas por recurso, controllers e models — e o frontend em HTML, CSS e JavaScript puro com Chart.js para os gráficos de linha.",
       },
       {
         type: "paragraph",
@@ -375,12 +375,12 @@ export const projects = [
       {
         type: "paragraph",
         content:
-          "Assim como citei logo acima, meu principal desafio foi esse papel de liderança e organização da equipe, responsabilidade que eu nunca havia assumido em uma equipe — especialmente com seis integrantes. Apesar das dificuldades, acredito que eu tenha conseguido desempenhar um bom papel e essa experiência foi riquíssima para meu desenvolvimento e amadurecimento profissional.",
+          "Assim como citei logo acima, meu principal desafio foi o papel de liderança e organização da equipe, responsabilidade que eu nunca havia assumido em uma equipe — especialmente com 6 integrantes. Apesar das dificuldades, acredito que eu tenha conseguido desempenhar um bom papel e essa experiência foi riquíssima para meu desenvolvimento e amadurecimento profissional.",
       },
       {
         type: "paragraph",
         content:
-          "Outro desafio foi o próprio tema do projeto, o qual exigiu uma pesquisa aprofundada sobre o processo de vermicompostagem para entender quais dados seriam relevantes para os produtores e como apresentá-los de forma clara e útil.",
+          "Outro desafio foi o próprio tema do projeto, o qual exigiu uma pesquisa aprofundada sobre o processo de vermicompostagem para entender quais dados seriam relevantes para as métricas do projeto, o desenvolvimento de uma documentação robusta e como apresentá-los de forma clara e útil.",
       },
     ] as const,
   },
