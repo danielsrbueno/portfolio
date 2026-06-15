@@ -402,7 +402,7 @@ export const projects = [
       "https://res.cloudinary.com/dtvc1ejqk/image/upload/v1761694956/short_fpd99h.webp",
     description:
       "O Short Summary permite ao usuário visualizar um resumo do vídeo sem precisar assisti-lo, utilizando inteligência artificial para extrair o texto e criar o resumo. Essa foi minha primeira experiência com Express, a qual me proporcionou muitos aprendizados sobre NodeJS.",
-    link: "https://short-summary-nu.vercel.app",
+    link: "https://short-summary.onrender.com",
     repository: "https://github.com/danielsrbueno/short-summary",
     tags: [
       {
