@@ -160,11 +160,19 @@ export default function ProjectPage() {
                         <span className="ml-2 text-sm sm:text-base">{contentItem.content}</span>
                       )}
                       {contentItem.type === "image" && (
-                        <div className="w-full flex justify-center my-4">
+                        <div className="w-full flex justify-center mt-4">
                           <Image
+                            width={1000}
+                            height={800}
                             src={contentItem.content}
-                            alt="Project related" 
+                            alt="Project related"
+                            className="rounded-lg border border-secondary shadow-lg object-contain"
                           />
+                        </div>
+                      )}
+                      {contentItem.type === "caption" && (
+                        <div className="w-full flex justify-center -mt-4 mb-4">
+                          <span className="text-center text-sm italic text-muted-foreground">{contentItem.content}</span>
                         </div>
                       )}
                     </div>
