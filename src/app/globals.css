@@ -4,6 +4,11 @@
 
 @custom-variant dark (&:is(.dark *));
 
+* {
+  scrollbar-color: var(--secondary) transparent ;
+  scrollbar-width: thin;
+}
+
 :root {
   --font-inter-sans: 'Inter', sans-serif;
   --font-jetbrains-mono: 'JetBrains Mono', monospace;
