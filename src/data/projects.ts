@@ -173,6 +173,7 @@ export const projects = [
     title: "Fye Finance Tracker",
     summary: "Sistema web de gestão financeira pessoal com IA integrada",
     image: "https://res.cloudinary.com/dtvc1ejqk/image/upload/v1780233109/hero-print_gtot3y-cropped.png",
+    video: "https://res.cloudinary.com/dtvc1ejqk/video/upload/v1781538872/cursorful-video-1781538763612_apwrkk.mp4",
     description:
       "O Fye (Fuel Your Economy) Finance Tracker é meu projeto semestral individual na São Paulo Tech School. Sou responsável pelo desenvolvimento completo do sistema, do frontend ao backend. O objetivo é oferecer uma aplicação web prática para registro e visualização de finanças pessoais, com dashboard interativo, KPIs dinâmicos e um chatbot com IA capaz de cadastrar transações por linguagem natural.",
     repository: "https://github.com/danielsrbueno/fye-finance-tracker",
