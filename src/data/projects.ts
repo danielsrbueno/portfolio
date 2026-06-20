@@ -280,7 +280,7 @@ export const projects = [
     title: "CompostEco",
     summary: "Sistema IoT de monitoramento de vermicomposteiras em tempo real",
     video: 
-      "https://res.cloudinary.com/dtvc1ejqk/video/upload/v1781475743/cursorful-video-1781474482612_1_xccnyv.mp4",
+      "https://res.cloudinary.com/dtvc1ejqk/video/upload/v1781970035/page-video_cvb89u.mp4",
     image: "https://res.cloudinary.com/dtvc1ejqk/image/upload/v1781468399/composteco-print_pydlmf.png",
     description:
       "O CompostEco é meu projeto semestral em grupo na São Paulo Tech School, desenvolvido com mais 5 colegas. Sou responsável pelo desenvolvimento do backend com Node.js e Express, rotas REST, integração com banco de dados MySQL e parte do frontend da dashboard. O objetivo é monitorar temperatura e umidade de composteiras de vermicompostagem via Arduino, exibindo os dados em uma dashboard web interativa com alertas automáticos.",
