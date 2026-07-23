@@ -6,9 +6,9 @@ import { IArticle } from "@/constants/types"
 import { redirect } from "next/navigation";
 import CopyButton from "@/components/home/copy-button";
 
-export default async function ArticlePage ({ params }: { params: { slug: string } }) {
+export default async function ArticlePage ({ params }: { params: Promise<{ slug: string }> }) {
 
-  const { slug } = params
+  const { slug } = await params
   
   const apiResponse = await axios.get(`/article/${slug}`)
 
