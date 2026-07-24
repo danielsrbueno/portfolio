@@ -4,12 +4,13 @@ import { Check, Copy } from "lucide-react";
 import { useState } from "react";
 import { Button } from "../ui/button";
 import { toast } from "sonner";
+import { cn } from "@/lib/utils";
 
-export default function CopyButton({ text }: { text: string }) {
+export default function CopyButton({ text, textToBeCopied, className }: { text: string, textToBeCopied?: string, className?: string }) {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = () => {
-    navigator.clipboard.writeText(text);
+    navigator.clipboard.writeText(textToBeCopied || text);
     setCopied(true);
     toast.success("Copiado para a área de transferência!", {
       duration: 3000,
@@ -20,7 +21,7 @@ export default function CopyButton({ text }: { text: string }) {
   return (
     <Button
       variant="ghost"
-      className="relative ml-2 rounded-sm p-3 cursor-pointer text-muted-foreground hover:text-accent-foreground"
+      className={cn(className, "relative ml-2 rounded-sm p-3 cursor-pointer text-muted-foreground hover:text-accent-foreground")}
       onClick={handleCopy}
       aria-label={copied ? "Copiado" : "Copiar"}
     >
