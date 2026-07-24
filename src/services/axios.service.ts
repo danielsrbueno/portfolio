@@ -1,7 +1,7 @@
 import axios, { AxiosError } from 'axios'
 import { redirect } from 'next/navigation'
 
-axios.defaults.baseURL = process.env.BASE_API_URL
+axios.defaults.baseURL = process.env.NEXT_PUBLIC_BASE_API_URL
 console.log(axios.defaults.baseURL)
 
 axios.interceptors.response.use(
