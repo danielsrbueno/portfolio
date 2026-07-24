@@ -1,11 +1,32 @@
-import axios from 'axios'
+import axios, { AxiosError } from 'axios'
 import { redirect } from 'next/navigation'
 
 axios.defaults.baseURL = process.env.BASE_API_URL
 
 axios.interceptors.response.use(
   (res) => res,
-  () => redirect("/not-found")
+  (error: AxiosError) => {
+    if (!error.response)
+      return redirect("/not-found")
+
+    const { status } = error.response
+    switch (status) {
+      case 400:
+        redirect("/not-found")
+        
+      case 401:
+        redirect("/not-found")
+          
+      case 404:
+        redirect("/not-found")
+          
+      case 500:
+        redirect("/not-found")
+
+    }
+            
+    return Promise.reject(error)
+  }
 )
         
 export default axios;
