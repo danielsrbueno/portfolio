@@ -8,9 +8,9 @@ const SITE_MAIL_RECIEVER = process.env.SITE_MAIL_RECIEVER;
 const SITE_MAIL_SENDER = process.env.SITE_MAIL_SENDER;
 
 const transporter = nodemailer.createTransport({
-  service: "gmail",
+  service: "zoho",
   host: SMTP_SERVER_HOST,
-  port: 587,
+  port: 465,
   secure: true,
   auth: {
     user: SMTP_SERVER_USERNAME,
@@ -44,7 +44,7 @@ export async function sendMail({
     return;
   }
   const info = await transporter.sendMail({
-    from: email || SITE_MAIL_SENDER,
+    from: `"Site Daniel Bueno" <${SITE_MAIL_SENDER}>`,
     to: sendTo || SITE_MAIL_RECIEVER,
     subject: subject,
     html: htmlReceiver,
