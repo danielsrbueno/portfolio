@@ -16,14 +16,14 @@ export default function ProjectsPage() {
           <h2 className="text-4xl font-black font-serif italic max-sm:px-4 sm:text-5xl sm:mt-0">Meus Projetos</h2>
           <p className="text-base text-secondary-foreground/30 font-mono tracking-tighter font-bold sm:text-lg">Where I showcase my skills</p>
         </AnimatedContent>
-        <div className="w-full h-full grid grid-cols-1 gap-3 xl:grid-cols-2">
+        <div className="w-full h-full grid grid-cols-1 gap-3 md:grid-cols-2">
           {projects.map((project, index) => (
             <AnimatedContent 
               key={index}
-              delay={0.3 + index * 0.15}
+              delay={0.2 + index * 0.1}
               duration={0.8}
             >
-              <div className={`flex flex-col ${index%2 != 0 ? "xl:mt-[5%]" : "xl:-mt-[10%]"}`} >
+              <div className={`flex flex-col ${index%2 != 0 ? "md:mt-[5%]" : "md:-mt-[10%]"}`} >
                 <p className="text-secondary-foreground/60 font-mono">{project.date}</p>
                 <p className="text-secondary-foreground/90 font-mono">{project.filters.join(" | ")}</p>
                 <h1 className="mb-3 font-mono text-2xl font-bold">{project.title}</h1>
