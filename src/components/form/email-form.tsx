@@ -96,7 +96,7 @@ export default function EmailForm() {
       </div>
       <Button 
         className="cursor-pointer mt-3" 
-        disabled={Object.keys(errors).length > 0 ? true : false}
+        disabled={Object.keys(errors).length > 0 || isLoading}
       >
         <Send /> {isLoading ? "Enviando..." : "Enviar mensagem"}
       </Button>
