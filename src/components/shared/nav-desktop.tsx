@@ -124,7 +124,6 @@ const Tab = ({ children, href, setPosition }: { children: React.ReactNode; href:
           left: (ref.current as HTMLElement).offsetLeft,
           width: width,
         });
-        console.log(width, (ref.current as HTMLElement).offsetLeft);
       }}
       className="relative z-10 block text-accent-foreground/80 hover:text-accent-foreground transition-all duration-200 ease-in-out px-2 max-lg:text-sm" 
       href={href}

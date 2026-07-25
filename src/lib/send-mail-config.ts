@@ -57,8 +57,5 @@ export async function sendMail({
     html: htmlSender,
   }); 
 
-  console.log("Copy Sent to Sender", copyToSender.messageId);
-  console.log("Message Sent", info.messageId);
-  console.log("Mail sent to", SITE_MAIL_RECIEVER);
   return info;
 }
