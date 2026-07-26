@@ -55,7 +55,7 @@ const NavMobile = () => {
       animate={{ opacity: 1 }}
       transition={{ type: "spring", delay: 1.2, duration: 1.2 }}
     >
-      <Dock className="fixed bottom-0 left-1/2 -translate-x-1/2 z-50 bg-background/40 md:invisible mb-4 gap-0">
+      <Dock className="fixed bottom-0 left-1/2 -translate-x-1/2 z-50 bg-background/40 lg:invisible mb-4 gap-0">
       { visible && 
         <motion.div 
           initial={{ opacity: 0, y: -10, filter: "blur(20px)" }}
@@ -104,7 +104,7 @@ export function TopIconMobile() {
       animate={{ y: 0, opacity: 1 }}
       transition={{ type: "spring", stiffness: 100, damping: 20, delay: 1.2, duration: 1.2 }}
     >
-      <Link href="/" className="md:invisible">
+      <Link href="/" className="lg:invisible">
         <Image
           src={logo}
           width={64}
