@@ -1,7 +1,7 @@
 "use client"
 
 import { Article } from "@/components/blog/article-note";
-import { Calendar, Clock, Loader } from "lucide-react";
+import { ArrowLeft, Calendar, Clock, Loader } from "lucide-react";
 import Image from "next/image";
 import axios from "@/services/axios.service"
 import { IArticle } from "@/constants/types"
@@ -16,6 +16,8 @@ export default function ArticlePage ({ params }: { params: Promise<{ slug: strin
   const [isLoading, setIsLoading] = useState(true)
 
   const router = useRouter()
+
+  const goBack = () => router.back()
 
   useEffect(() => {
     const fetchArticle = async () => {
@@ -43,8 +45,11 @@ export default function ArticlePage ({ params }: { params: Promise<{ slug: strin
         <AnimatedContent className="flex flex-col max-w-3xl mx-auto py-20 font-mono px-4">
           <div className="relative ">
             <div className="relative flex flex-col items-center">
-              <div className="absolute top-3 left-0.5 z-40">
-                <CopyButton textToBeCopied={`danbueno.com/blog/${article?.slug}`} text="Compartilhar página" className="text-accent-foreground! opacity-100! hover:bg-foreground/30!"/>
+              <div onClick={goBack} className="absolute top-4 left-4 z-40 text-zinc-200 hover:text-zinc-50 cursor-pointer transition-all">
+                <ArrowLeft width={28} height={28} />
+              </div>
+              <div className="absolute top-3 right-3 z-40">
+                <CopyButton textToBeCopied={`danbueno.com/blog/${article?.slug}`} text="Compartilhar página" className="text-zinc-100! opacity-100! hover:bg-foreground/20! hover:text-zinc-50!"/>
               </div>
               <Image src={article?.image || ""} className="w-full rounded" alt="" width={1080} height={720} />
               <div className="absolute inset-0 bg-gradient-to-b from-transparent to-background via-transparent"></div>
