@@ -50,6 +50,7 @@ export async function sendMail({
     html: htmlReceiver,
   });
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const copyToSender = await transporter.sendMail({
     from: SITE_MAIL_SENDER,
     to: email,
