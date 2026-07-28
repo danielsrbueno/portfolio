@@ -97,7 +97,7 @@ export default function ProjectPage() {
                         width={128}
                         height={128}
                       />
-                      <h1 className="font-black font-mono text-5xl drop-shadow-lg 2xl:text-7xl">{project.title}</h1>
+                      <h1 className="font-black font-mono text-5xl drop-shadow-lg 2xl:text-7xl max-w-96">{project.title}</h1>
                     </span>
                     <div className="w-full flex flex-row items-center gap-2 justify-center sm:gap-4 sm:mt-0 sm:pb-10 sm:px-10 sm:flex-nowrap md:px-4">
                       {
