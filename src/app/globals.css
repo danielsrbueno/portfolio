@@ -198,15 +198,15 @@
   }
 
   .article-note h2 {
-    @apply text-3xl font-bold tracking-tight mt-6 mb-2 text-zinc-100 max-sm:text-xl max-sm:mb-1 max-sm:mt-4;
+    @apply text-3xl font-bold tracking-tight mt-8 mb-2 text-zinc-100 max-sm:text-xl max-sm:mb-1 max-sm:mt-4;
   }
 
   .article-note h3 {
-    @apply text-2xl font-semibold mt-4 mb-2 text-zinc-100 max-sm:text-lg max-sm:mb-1 max-sm:mt-4;
+    @apply text-2xl font-semibold mt-6 mb-2 text-zinc-100 max-sm:text-lg max-sm:mb-1 max-sm:mt-4;
   }
 
   .article-note h4 {
-    @apply text-xl font-semibold mt-4 mb-2 max-sm:text-lg max-sm:mb-1 max-sm:mt-4;
+    @apply text-xl font-semibold mt-6 mb-2 max-sm:text-lg max-sm:mb-1 max-sm:mt-4;
   }
 
   .article-note h5 {
@@ -219,7 +219,7 @@
 
   /* Paragraph */
   .article-note p {
-    @apply my-1;
+    @apply my-1.5 indent-4;
   }
 
   /* Links */
