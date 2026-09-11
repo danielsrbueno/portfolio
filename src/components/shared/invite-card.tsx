@@ -12,9 +12,9 @@ export default function InviteCard({className}: {className?: string}) {
         {/* <SpinningText duration={20} radius={7} className="w-8 font-mono translate-3.5 md:translate-4 md:w-10">Open to Work • Open to Work •</SpinningText> */}
         <div className="relative w-full h-full overflow-hidden rounded-2xl">
           <Grainient
-            color1="#9f1239"
-            color2="#101010"
-            color3="#38bdf8"
+            color1="#EF5352"
+            color2="#313940"
+            color3="#FFBD4C"
             timeSpeed={0.4}
             colorBalance={-0.04}
             warpStrength={1}
