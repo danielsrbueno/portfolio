@@ -83,7 +83,7 @@ export default function ProjectPage() {
                 transition={{ type: "spring", stiffness: 100, damping: 20, delay: 1 }}
               >
                 <motion.div 
-                  className="justify-center items-center mx-auto sm:w-full sm:px-10 flex max-sm:px-2 flex-wrap pt-28 pb-8 min-[1185px]:pt-0" 
+                  className="justify-center items-center sm:w-full sm:px-10 flex max-sm:px-2 flex-wrap gap-x-10 gap-y-6 pt-28 pb-8 min-[1185px]:pt-0" 
                   initial={{ opacity: 0, y: -10, filter: "blur(20px)" }}
                   animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                   transition={{ type: "spring", stiffness: 100, damping: 20, delay: 1.5 }}
@@ -113,7 +113,7 @@ export default function ProjectPage() {
                     </div>
                   </div>
                   <motion.div 
-                    className="flex max-2xl:scale-80 mx-auto max-w-[780px]"
+                    className="flex max-2xl:scale-80 max-w-[780px]"
                     initial={{ opacity: 0, y: -10, filter: "blur(20px)" }}
                     animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                     transition={{ type: "spring", stiffness: 100, damping: 20, delay: 1.8 }}
