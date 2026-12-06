@@ -83,7 +83,7 @@ export default function ProjectPage() {
                 transition={{ type: "spring", stiffness: 100, damping: 20, delay: 1 }}
               >
                 <motion.div 
-                  className="justify-center items-center mx-auto sm:w-full sm:px-10 flex max-sm:px-2 flex-wrap pt-28 pb-8 min-[1185px]:pt-0" 
+                  className="justify-center items-center sm:w-full sm:px-10 flex max-sm:px-2 flex-wrap gap-x-10 gap-y-6 pt-28 pb-8 min-[1185px]:pt-0" 
                   initial={{ opacity: 0, y: -10, filter: "blur(20px)" }}
                   animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                   transition={{ type: "spring", stiffness: 100, damping: 20, delay: 1.5 }}
@@ -113,7 +113,7 @@ export default function ProjectPage() {
                     </div>
                   </div>
                   <motion.div 
-                    className="flex max-2xl:scale-80 mx-auto max-w-[780px]"
+                    className="flex max-2xl:scale-80 max-w-[780px]"
                     initial={{ opacity: 0, y: -10, filter: "blur(20px)" }}
                     animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                     transition={{ type: "spring", stiffness: 100, damping: 20, delay: 1.8 }}
@@ -131,7 +131,7 @@ export default function ProjectPage() {
                 <p className="flex gap-2 font-medium font-mono text-muted-foreground items-center text-sm sm:text-base"><Calendar />{project?.date} | {project.filters.join(", ")}</p>
                 <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 scale-80 py-2">
                   {techs.map((tech) => (
-                    <div key={tech.name} className="flex items-center gap-1.5 bg-secondary/50 shadow px-2 py-1.5 rounded-lg border border-secondary hover:border-primary hover:scale-[103%] transition-all sm:rounded-xl sm:py-2 sm:px-3">
+                    <div key={tech.name} className="flex items-center gap-1.5 bg-secondary/65 shadow px-2 py-1.5 rounded-lg border border-primary/10 hover:border-primary hover:scale-[103%] transition-all sm:rounded-xl sm:py-2 sm:px-3">
                     <Image
                       src={tech.icon}
                       alt={tech.name}

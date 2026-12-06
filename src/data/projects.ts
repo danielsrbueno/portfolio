@@ -394,6 +394,177 @@ export const projects = [
     ] as const,
   },
   {
+    slug: "voltix-energy",
+    title: "Voltix Energy",
+    summary: "Monitoramento proativo de servidores MDM para concessionárias de energia",
+    description:
+    "A Voltix é meu segundo projeto semestral em grupo na São Paulo Tech School, desenvolvido com mais 5 colegas. Atuei como Scrum Master e fui responsável pela dashboard individual de observabilidade, com frontend em Tailwind CSS e backend em Java + Spring Boot, incluindo uma integração com o Google Gemini para resumo de logs. O objetivo é monitorar CPU, memória e armazenamento dos servidores que hospedam o MDM de concessionárias de energia e alertar a equipe de TI antes que o sistema fique indisponível.",
+    icon: "https://res.cloudinary.com/dhanssgkj/image/upload/v1790210550/Logo.png",
+    image: "https://res.cloudinary.com/dtvc1ejqk/image/upload/v1796577963/Captura_de_Tela_2026-12-06_a%CC%80s_14.25.47_sc8cke.png",
+    repository: "https://github.com/VoltixEnergy",
+    tags: [
+      {
+        name: "Java",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg",
+      },
+      {
+        name: "Spring Boot",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg",
+      },
+      {
+        name: "Tailwind CSS",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg",
+      },
+      {
+        name: "HTML",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-plain.svg",
+      },
+      {
+        name: "CSS",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-plain.svg",
+      },
+      {
+        name: "JavaScript",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-plain.svg",
+      },
+      {
+        name: "Node.js",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-plain.svg",
+      },
+      {
+        name: "Python",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-plain.svg",
+      },
+      {
+        name: "MySQL",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg",
+      },
+      {
+        name: "Amazon Web Services",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original.svg",
+      },
+      {
+        name: "Docker",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-plain.svg",
+      },
+      {
+        name: "GitHub",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg",
+      },
+      {
+        name: "Git",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-plain.svg",
+      },
+    ],
+    date: "Agosto, 2026 - Dezembro, 2026",
+    theme: "#475569",
+    filters: ["Fullstack", "Web"],
+    content: [
+      {
+        type: "heading",
+        content: "O que é a Voltix?",
+      },
+      {
+        type: "paragraph",
+        content:
+          "A Voltix é meu segundo projeto semestral em grupo na São Paulo Tech School, desenvolvido em uma equipe de 6 integrantes. O projeto é uma plataforma de monitoramento proativo dos recursos de hardware (CPU, memória, armazenamento e rede) dos servidores que hospedam o MDM (Meter Data Management), o sistema central das concessionárias de energia elétrica responsável por receber, validar e preparar para o faturamento as telemetrias dos medidores inteligentes.",
+      },
+      {
+        type: "paragraph",
+        content:
+          "O projeto nasceu de um problema real do setor elétrico: os medidores inteligentes enviam telemetrias a cada 5 minutos, e em grandes distribuidoras a volumetria passa de 2 bilhões de leituras por dia. Essa carga ininterrupta sobrecarrega os servidores do MDM de forma silenciosa, e uma indisponibilidade gera faturas estimadas e incorretas, multas de órgãos como ANEEL, DECON e PROCON e danos à imagem da empresa. Em um cenário hipotético calculado na documentação, o prejuízo chegava a cerca de R$ 94 milhões. A Voltix atua antes da falha, dando visibilidade em tempo real e alertando a equipe de TI e o NOC.",
+      },
+      {
+        type: "paragraph",
+        content:
+          "A arquitetura é distribuída em nuvem: um Data Collector em Python roda em cada servidor monitorado e envia as métricas para um data lake no AWS S3, organizado em camadas bronze, silver e gold e tratado por ETLs em AWS Lambda. O banco de dados MySQL roda em uma instância EC2 dedicada, e as aplicações rodam em containers Docker: o servidor web, o backend de observabilidade em Spring Boot e o serviço de envio de alertas em Java.",
+      },
+      {
+        type: "image",
+        content: "https://res.cloudinary.com/dtvc1ejqk/image/upload/v1796577713/technical-diagram-voltix_a8606v.svg",
+      },
+      {
+        type: "caption",
+        content: "Diagrama de solução técnica do projeto",
+      },
+      {
+        type: "paragraph",
+        content:
+          "Para validar o fluxo completo, a equipe desenvolveu uma simulação do ambiente de uma concessionária, composta por duas aplicações: um servidor MDM em Java e um relógio inteligente em Python. O relógio inteligente simula os medidores enviando telemetrias continuamente, e o servidor MDM simula exatamente o que um MDM de verdade faz: recebe e processa essas leituras emitindo logs a cada etapa. Como consequência da própria execução, a simulação força o hardware da máquina, gerando picos reais de CPU, memória e disco que alimentam o monitoramento e os alertas da Voltix.",
+      },
+      {
+        type: "paragraph",
+        content:
+          "A segurança foi uma preocupação desde o início. As senhas são armazenadas com hash BCrypt, os identificadores utilizam UUID no lugar de IDs sequenciais previsíveis, e a autenticação é feita com JWT armazenado em cookies HttpOnly, que não ficam acessíveis ao JavaScript do navegador e reduzem o risco de roubo de token em ataques de XSS.",
+      },
+      {
+        type: "paragraph",
+        content:
+          "O sistema dispara alertas automáticos quando CPU, memória ou armazenamento ficam acima de 80% (alerta médio) ou 90% (alerta crítico) por 2 minutos contínuos, criando chamados no Jira e notificando via Slack. Os dados são exibidos em uma dashboard web responsiva, atualizada em intervalos de no máximo 15 minutos, com controle de acesso por níveis de permissão (RBAC) que vão do administrador da plataforma ao analista NOC. A solução também gera relatórios em PDF a partir dos alertas registrados.",
+      },
+      {
+        type: "heading",
+        content: "Dashboard de Observabilidade",
+      },
+      {
+        type: "paragraph",
+        content:
+          "Além da parte em grupo, o projeto teve uma dashboard individual de cada integrante, cada uma explorando os dados coletados sob uma perspectiva diferente. A minha foi a de observabilidade, pensada para o perfil de uma engenheira de software que precisa de logs, métricas e eventos consolidados em um único painel para identificar a origem de problemas antes que afetem a operação.",
+      },
+      {
+        type: "image",
+        content: "https://res.cloudinary.com/dtvc1ejqk/image/upload/v1796578315/Captura_de_Tela_2026-12-06_a%CC%80s_14.30.54_rlxxwy.png",
+      },
+      {
+        type: "caption",
+        content: "Screenshot da Dashboard de Observabilidade",
+      },
+      {
+        type: "paragraph",
+        content:
+          "Diferente das métricas de hardware, que alimentam as dashboards de todo o grupo, os logs seriam utilizados apenas pela minha dashboard. Por isso, fui responsável por todo o ciclo desse dado: a coleta dos logs emitidos pela simulação do MDM, o tratamento das informações, o backend que as expõe e o frontend que as apresenta.",
+      },
+      {
+        type: "paragraph",
+        content:
+          "O frontend foi construído com Tailwind CSS e o backend em Java com Spring Boot, rodando em container Docker na infraestrutura da solução. No backend, estruturei o código com Domain-Driven Design, princípios SOLID e Clean Architecture, separando as regras de negócio do domínio das camadas de infraestrutura e de apresentação, o que mantém o código organizado, testável e preparado para evoluir.",
+      },
+      {
+        type: "paragraph",
+        content:
+          "O diferencial da dashboard é a integração com a API do Google Gemini, que recebe os logs coletados e devolve um resumo em linguagem natural, reduzindo o tempo de triagem de quem precisaria ler grandes volumes de log manualmente.",
+      },
+      {
+        type: "heading",
+        content: "Liderança como Scrum Master",
+      },
+      {
+        type: "paragraph",
+        content:
+          "Assim como no CompostEco, assumi o papel de Scrum Master, agora com mais bagagem e uma equipe com entregas mais complexas. Fui responsável por conduzir as dailies, sprint plannings, reviews e retrospectivas, registrar as atas das reuniões e acompanhar o progresso das sprints no Planner, organizado em Kanban com colunas de a fazer, em andamento, em revisão e concluído, além de espaços dedicados a dailies, reuniões e documentação.",
+      },
+      {
+        type: "paragraph",
+        content:
+          "Esse foi o projeto em que mais exercitei a ideia de que Scrum Master não é chefe, e sim alguém que protege o ritmo da equipe e remove impedimentos. Na prática, isso significou manter todos alinhados sobre o que cada um estava entregando, identificar cedo quem estava travado e ajudar a destravar, e equilibrar a minha própria carga entre acompanhar a equipe e desenvolver a minha dashboard e as minhas tasks.",
+      },
+      {
+        type: "heading",
+        content: "Desafios",
+      },
+      {
+        type: "paragraph",
+        content:
+          "O principal desafio foi conciliar a liderança da equipe com o desenvolvimento da minha parte técnica. Com seis pessoas, cada uma com uma dashboard individual, mas todas dependendo da mesma infraestrutura de coleta, data lake e banco de dados, era essencial manter a comunicação clara para que as entregas individuais convergissem em uma solução coesa.",
+      },
+      {
+        type: "paragraph",
+        content:
+          "No lado técnico, o projeto me levou a trabalhar com Java e Spring Boot, aplicando no ecossistema Java os mesmos princípios de DDD, SOLID e Clean Architecture que uso no NestJS. A integração com o Gemini exigiu pensar em como tratar os logs e estruturar o prompt para que o resumo fosse realmente útil para quem faz a análise.",
+      },
+    ] as const,
+  },
+  {
     slug: "short-summary",
     icon: "https://res.cloudinary.com/dtvc1ejqk/image/upload/v1761694956/short-logo_qqjtnm.svg",
     title: "Short Summary",
