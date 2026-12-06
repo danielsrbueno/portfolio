@@ -131,7 +131,7 @@ export default function ProjectPage() {
                 <p className="flex gap-2 font-medium font-mono text-muted-foreground items-center text-sm sm:text-base"><Calendar />{project?.date} | {project.filters.join(", ")}</p>
                 <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 scale-80 py-2">
                   {techs.map((tech) => (
-                    <div key={tech.name} className="flex items-center gap-1.5 bg-secondary/50 shadow px-2 py-1.5 rounded-lg border border-secondary hover:border-primary hover:scale-[103%] transition-all sm:rounded-xl sm:py-2 sm:px-3">
+                    <div key={tech.name} className="flex items-center gap-1.5 bg-secondary/65 shadow px-2 py-1.5 rounded-lg border border-primary/10 hover:border-primary hover:scale-[103%] transition-all sm:rounded-xl sm:py-2 sm:px-3">
                     <Image
                       src={tech.icon}
                       alt={tech.name}
