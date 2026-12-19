@@ -55,7 +55,7 @@ export const timelineItemData: ITimelineItemProps[] = [
     id: 7,
     title: "O que vem pela frente",
     description:
-      "A partir daqui, o foco é continuar aprendendo, construindo e evoluindo. Quero me aprofundar ainda mais em desenvolvimento backend, explorar novas tecnologias e encarar os desafios acadêmicos e profissionais que a faculdade e o mercado vão trazer. Isso é só o começo!",
+      "A partir daqui, o foco é continuar aprendendo, construindo e evoluindo. Quero me aprofundar ainda mais em desenvolvimento backend, explorar novas tecnologias e encarar os desafios acadêmicos e profissionais que a faculdade e o mercado vão trazer. Estou animado, pois isso é só o começo!",
     image: "https://res.cloudinary.com/dtvc1ejqk/image/upload/v1767278775/future_ocgrxi.webp",
   },
 ];
