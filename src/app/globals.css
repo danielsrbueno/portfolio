@@ -194,7 +194,7 @@
 
   /* Headings */
   .article-note h1 {
-    @apply text-4xl! md:text-6xl font-bold tracking-tight mt-8 mb-3 text-zinc-50 max-sm:text-2xl! max-sm:mb-1;
+    @apply text-4xl! md:text-6xl font-bold tracking-tight mt-8 mb-3 text-zinc-50 max-sm:text-2xl! max-sm:mb-1 max-sm:mt-2;
   }
 
   .article-note h2 {
@@ -219,7 +219,7 @@
 
   /* Paragraph */
   .article-note p {
-    @apply my-1.5 indent-4;
+    @apply my-2 indent-4;
   }
 
   /* Links */
