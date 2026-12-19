@@ -38,7 +38,7 @@ export default async function ArticlePage({ params }: PageProps) {
         <div className="relative flex flex-col items-center">
           <BackButton />
           <div className="absolute top-3 right-3 z-40">
-            <CopyButton textToBeCopied={`danbueno.com/blog/${article?.slug}`} text="Compartilhar página" className="text-zinc-100! opacity-100! hover:bg-foreground/20! hover:text-zinc-50!"/>
+            <CopyButton textToBeCopied={`danbueno.com/blog/${slug}`} text="Compartilhar página" className="text-zinc-100! opacity-100! hover:bg-foreground/20! hover:text-zinc-50!"/>
           </div>
           <Image src={article?.image || ""} className="w-full rounded" alt="" width={1080} height={720} />
           <div className="absolute inset-0 bg-gradient-to-b from-transparent to-background via-transparent"></div>
