@@ -9,14 +9,14 @@ export const timelineItemData: ITimelineItemProps[] = [
     id: 1,
     title: "O primeiro contato com a programação",
     description:
-      "No começo de 2022, tudo começou de forma despretensiosa: um anúncio no YouTube me levou a me inscrever em uma maratona de desenvolvimento web da Rocketseat. Meu primeiro projeto foi um cardápio para uma cafeteria, feito com HTML e CSS. Simples, mas marcante — foi ali que percebi que programar era exatamente o que eu queria. A partir disso, comecei a estudar desenvolvimento web e lógica de programação com HTML, CSS, JavaScript e Python.",
+      "No começo de 2022, tudo começou de forma despretensiosa: um anúncio no YouTube me levou a me inscrever em uma maratona de desenvolvimento web da Rocketseat. Meu primeiro projeto foi um cardápio para uma cafeteria, feito com HTML e CSS. Simples, mas marcante - foi ali que percebi que programar era exatamente o que eu queria. A partir disso, comecei a estudar desenvolvimento web e lógica de programação com HTML, CSS, JavaScript e Python.",
     image: "https://res.cloudinary.com/dtvc1ejqk/image/upload/v1767278774/rocketseat-icon_tvfhvl.webp",
   },
   {
     id: 2,
     title: "Um passo importante: Etec Jaraguá",
     description:
-      "Com a certeza de que queria seguir na área, decidi prestar o processo seletivo da Etec Jaraguá para o curso de Desenvolvimento de Sistemas integrado ao Ensino Médio. Estudei o ano inteiro com foco total no vestibular — e o esforço valeu a pena: fui aprovado em segundo lugar!",
+      "Com a certeza de que queria seguir na área, decidi prestar o processo seletivo da Etec Jaraguá para o curso de Desenvolvimento de Sistemas integrado ao Ensino Médio. Estudei o ano inteiro com foco total no vestibular - e o esforço valeu a pena: fui aprovado em segundo lugar!",
     image: "https://res.cloudinary.com/dtvc1ejqk/image/upload/v1767278774/etec-jaragua_xfag4u.webp",
   },
   {
