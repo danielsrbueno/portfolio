@@ -16,57 +16,34 @@ export interface IPageProps {
 
 async function getArticle(slug: string): Promise<IArticle> {
   try {
-    const response = await axios.get(`/article/${encodeURIComponent(slug)}`);
+    const response = await axios.get(
+      `/article/${encodeURIComponent(slug)}`
+    );
 
     const article = response.data as IArticle;
 
-    if (!article || !article.slug || !article.title) {
+    if (!article?.slug || !article?.title) {
       notFound();
     }
 
     return article;
-  } catch (error) {
-    if (
-      typeof error === "object" &&
-      error !== null &&
-      "digest" in error
-    ) {
-      throw error;
-    }
-
-    console.error(`[BLOG] Erro ao buscar artigo "${slug}":`, error);
-
-    if (
-      typeof error === "object" &&
-      error !== null &&
-      "response" in error &&
-      (error as { response?: { status?: number } }).response?.status === 404
-    ) {
-      notFound();
-    }
-
-    throw error;
+  } catch (e) {
+    console.error(e)
+    notFound();
   }
 }
 
 export async function generateStaticParams() {
-  try {
-    const response = await axios.get("/article");
-    const articles = response.data as IArticle[];
+  const response = await axios.get("/article");
+  const articles = response.data as IArticle[];
 
-    if (!Array.isArray(articles)) {
-      throw new Error("A API não retornou uma lista válida de artigos.");
-    }
+  if (!Array.isArray(articles)) return [];
 
-    return articles
-      .filter((article) => article?.slug)
-      .map((article) => ({
-        slug: article.slug,
-      }));
-  } catch (error) {
-    console.error("[BLOG] Erro ao gerar parâmetros estáticos:", error);
-    throw error;
-  }
+  return articles
+    .filter((article) => article?.slug)
+    .map((article) => ({
+      slug: article.slug,
+    }));
 }
 
 export async function generateMetadata({

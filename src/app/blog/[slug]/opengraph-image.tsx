@@ -20,33 +20,14 @@ interface IImageProps {
 export default async function Image({ params }: IImageProps) {
   const { slug } = await params;
 
-  let article: IArticle;
+  const response = await axios.get(
+    `/article/${encodeURIComponent(slug)}`
+  );
 
-  try {
-    const response = await axios.get(
-      `/article/${encodeURIComponent(slug)}`
-    );
+  const article = response.data as IArticle;
 
-    article = response.data as IArticle;
-
-    if (!article?.title) {
-      notFound();
-    }
-  } catch (error) {
-    if (
-      typeof error === "object" &&
-      error !== null &&
-      "digest" in error
-    ) {
-      throw error;
-    }
-
-    console.error(
-      `[BLOG] Erro ao gerar Open Graph para "${slug}":`,
-      error
-    );
-
-    throw error;
+  if (!article?.title) {
+    notFound();
   }
 
   return new ImageResponse(
@@ -119,8 +100,6 @@ export default async function Image({ params }: IImageProps) {
         </div>
       </div>
     ),
-    {
-      ...size,
-    }
+    size
   );
 }
