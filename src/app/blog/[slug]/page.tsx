@@ -18,21 +18,23 @@ export const generateMetadata = async ({ params }: IPageProps): Promise<Metadata
   const { slug } = await params
   const apiResponse = await axios.get(`/article/${encodeURIComponent(slug)}`)
 
-  const article: IArticle = apiResponse.data
+  if(apiResponse.status != 200)
+    notFound()
 
-  if (!article?.title) notFound()
+  const article: IArticle = apiResponse.data
 
   return {
     title: article.title,
-    description: article.subtitle + " - " + (article.tags ?? []).join(", "),
+    description: article.subtitle + " - " + article.tags.join(", "),
     openGraph: {
       type: "article",
       title: article.title,
       description: article.subtitle,
-      tags: article.tags ,
+      tags: article.tags,
       images: {
         url: article.image
-      }
+      },
+      publishedTime: article.createdAt
     }
   }
 }
