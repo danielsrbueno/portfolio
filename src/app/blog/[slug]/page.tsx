@@ -7,9 +7,22 @@ import { redirect } from "next/navigation";
 import CopyButton from "@/components/home/copy-button";
 import AnimatedContent from "@/components/reactbits/AnimatedContent";
 import BackButton from "@/components/blog/back-button";
+import { Metadata } from "next";
 
-interface PageProps {
+export interface IPageProps {
   params: Promise<{ slug: string }>;
+}
+
+export const generateMetadata = async ({ params }: IPageProps): Promise<Metadata> => {
+  const { slug } = await params
+  const apiResponse = await axios.get(`/article/${slug}`)
+
+  const article: IArticle = apiResponse.data
+
+  return {
+    title: article.title,
+    description: article.subtitle + " - " + article.tags.join(", ")
+  }
 }
 
 export async function generateStaticParams() {
@@ -21,7 +34,7 @@ export async function generateStaticParams() {
   return articles.map((article) => ({ slug: article.slug }))
 }
 
-export default async function ArticlePage({ params }: PageProps) {
+export default async function ArticlePage({ params }: IPageProps) {
   const { slug } = await params
 
   const apiResponse = await axios.get(`/article/${slug}`)
