@@ -9,8 +9,11 @@ export const metadata: Metadata = {
     default: "Portfólio | Daniel Bueno",
     template: "%s | Daniel Bueno"
   },
-  description: "Bem-vindo ao meu portfólio! Aqui você encontrará uma seleção dos meus melhores trabalhos e projetos, demonstrando minhas habilidades em desenvolvimento. Sinta-se à vontade para explorar e entrar em contato!",
-  
+  authors: {
+    name: "Daniel Bueno",
+    url: "danbueno.com"
+  },
+  description: "Bem-vindo ao meu portfólio! Aqui você encontrará uma seleção dos meus melhores trabalhos e projetos, demonstrando minhas habilidades em desenvolvimento. Sinta-se à vontade para explorar e entrar em contato! - Daniel Bueno, Desevolvedor Full-Stack",
 };
 
 const inter = Inter({ subsets: ["latin"] });
