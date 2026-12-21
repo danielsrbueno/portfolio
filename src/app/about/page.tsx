@@ -7,6 +7,11 @@ import Footer from "@/components/shared/footer";
 import { Timeline } from "@/components/ui/timeline";
 import { timelineItems } from "@/data/timeline";
 import AnimatedContent from "@/components/reactbits/AnimatedContent";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Sobre mim"
+}
 
 export default function AboutPage() {
   return (

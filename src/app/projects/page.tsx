@@ -6,6 +6,11 @@ import InviteCard from "@/components/shared/invite-card";
 import ProjectCard from "@/components/shared/project-card";
 import { IProject, projects } from "@/data/projects";
 import { LightRays } from "@/components/magicui/light-rays"
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Projetos"
+}
 
 export default function ProjectsPage() { 
   return (

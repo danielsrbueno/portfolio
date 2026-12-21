@@ -3,7 +3,12 @@ import AnimatedContent from "@/components/reactbits/AnimatedContent"
 import { IArticle } from "@/constants/types"
 import axios from "@/services/axios.service"
 import { Separator } from "@radix-ui/react-separator"
+import { Metadata } from "next"
 import { redirect } from "next/navigation"
+
+export const metadata: Metadata = {
+  title: "Blog"
+}
 
 export default async function BlogPage () {
   const apiResponse = await axios.get(`/article`)
