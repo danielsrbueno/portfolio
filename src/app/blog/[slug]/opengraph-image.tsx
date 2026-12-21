@@ -13,7 +13,7 @@ export const size = {
 }
 
 const notoSerif = await readFile(
-  join(process.cwd(), 'assets/NotoSerif-MediumItalic.ttf')
+  join(process.cwd(), 'src/assets/NotoSerif-MediumItalic.ttf')
 )
 
 export const contentType = 'image/png'
