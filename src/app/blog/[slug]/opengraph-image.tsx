@@ -24,11 +24,6 @@ export default async function Image ({ params }: IPageProps) {
     (
       <div
         style={{
-          fontSize: 96,
-          fontFamily: 'monospace',
-          fontStyle: 'italic',
-          color: "#fafafa",
-          textAlign: "center",
           background: article.image ? `url('${article.image}')` : '#09090b',
           width: '100%',
           height: '100%',
@@ -37,7 +32,16 @@ export default async function Image ({ params }: IPageProps) {
           justifyContent: 'center',
         }}
       >
-        {article.title}
+        <p 
+          style={{
+            fontSize: 96,
+            fontFamily: 'serif',
+            fontStyle: 'italic',
+            fontWeight: 700,
+            color: "#fafafa",
+            textAlign: "center",
+          }}
+        >{article.title}</p>
       </div>
     )
   )
