@@ -13,25 +13,21 @@ export default async function Image ({ params }: IPageProps) {
   const { projectSlug } = await params
   const project: IProject = getProjectBySlug(projectSlug)
 
-  if (!project)
+  if (!project || !project.image)
     return
 
   return new ImageResponse(
     (
       <div
         style={{
-          fontSize: 128,
-          fontFamily: 'monospace',
-          background: `url('${project?.image}')`,
+          background: `url('${project.image}')`,
           width: '100%',
           height: '100%',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
         }}
-      >
-        {project?.title}
-      </div>
+      ></div>
     )
   )
 }
