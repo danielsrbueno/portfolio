@@ -9,7 +9,12 @@ export const generateMetadata = async ({ params }: IPageProps): Promise<Metadata
 
   return {
     title: project?.title,
-    description: project?.description + " - " + project?.tags.join(", ") || ""
+    description: project?.description + " - " + project?.tags.map(t => t.name).join(", ") || "",
+    openGraph: {
+      type: "website",
+      title: project?.title,
+      description: project?.description,
+    }
   }
 }
 
