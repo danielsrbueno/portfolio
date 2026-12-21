@@ -21,7 +21,7 @@ export default async function Image ({ params }: IPageProps) {
     (
       <div
         style={{
-          background: `linear-gradient(160deg, #09090b 0%, #18181b 60%, #27272a 100%) url('${article.image}')`,
+          background: `url('${article.image}')`,
           width: '100%',
           height: '100%',
         }}
