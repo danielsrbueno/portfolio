@@ -17,15 +17,10 @@ export interface IPageProps {
 async function getArticle(slug: string): Promise<IArticle> {
   try {
     const response = await axios.get(
-      `/article/${encodeURIComponent(slug)}`
+      `/article/${slug}`
     );
 
     const article = response.data as IArticle;
-
-    if (!article?.slug || !article?.title) {
-      notFound();
-    }
-
     return article;
   } catch (e) {
     console.error(e)
