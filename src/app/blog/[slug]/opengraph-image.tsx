@@ -10,7 +10,7 @@ export const size = {
 
 export const contentType = 'image/png'
 
-export const Image = async ({ params }: IPageProps) => {
+export default async function Image ({ params }: IPageProps) {
   const { slug } = await params
   const apiResponse = await axios.get(`/article/${slug}`)
 
