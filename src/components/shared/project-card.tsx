@@ -1,3 +1,5 @@
+"use client"
+
 import Image from "next/image"
 import { IProject } from "@/data/projects"
 import { ArrowRight } from "lucide-react"

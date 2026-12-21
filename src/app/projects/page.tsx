@@ -1,5 +1,3 @@
-"use client"
-
 import AnimatedContent from "@/components/reactbits/AnimatedContent";
 import Footer from "@/components/shared/footer";
 import InviteCard from "@/components/shared/invite-card";
