@@ -189,20 +189,20 @@
 
   /* Article */
   .article-note {
-    @apply text-zinc-300 text-base leading-6 font-sans text-justify m-0 max-sm:text-sm;
+    @apply dark:text-zinc-300 text-base leading-6 font-sans text-justify m-0 max-sm:text-sm;
   }
 
   /* Headings */
   .article-note h1 {
-    @apply text-4xl! md:text-6xl font-bold tracking-tight mt-8 mb-3 text-zinc-50 max-sm:text-2xl! max-sm:mb-1 max-sm:mt-2;
+    @apply text-4xl! md:text-6xl font-bold tracking-tight mt-8 mb-3 dark:text-zinc-50 text-zinc-50 max-sm:text-2xl! max-sm:mb-1 max-sm:mt-2;
   }
 
   .article-note h2 {
-    @apply text-3xl font-bold tracking-tight mt-8 mb-2 text-zinc-100 max-sm:text-xl max-sm:mb-1 max-sm:mt-4;
+    @apply text-3xl font-bold tracking-tight mt-8 mb-2 dark:text-zinc-100 max-sm:text-xl max-sm:mb-1 max-sm:mt-4;
   }
 
   .article-note h3 {
-    @apply text-2xl font-semibold mt-6 mb-2 text-zinc-100 max-sm:text-lg max-sm:mb-1 max-sm:mt-4;
+    @apply text-2xl font-semibold mt-6 mb-2 dark:text-zinc-100 max-sm:text-lg max-sm:mb-1 max-sm:mt-4;
   }
 
   .article-note h4 {
@@ -214,7 +214,7 @@
   }
 
   .article-note h6 {
-    @apply text-base font-semibold mt-4 mb-2 uppercase tracking-wide text-zinc-500 max-sm:mb-1 max-sm:mt-4;
+    @apply text-base font-semibold mt-4 mb-2 uppercase tracking-wide dark:text-zinc-500 max-sm:mb-1 max-sm:mt-4;
   }
 
   /* Paragraph */
@@ -246,7 +246,7 @@
 
   /* Blockquote */
   .article-note blockquote {
-    @apply border-l-4 border-rose-500 bg-zinc-900 rounded-r-lg px-6 py-3 my-3 italic max-sm:my-2 max-sm:py-2;
+    @apply border-l-4 border-rose-500 dark:bg-zinc-900 rounded-r-lg px-6 py-3 my-3 italic max-sm:my-2 max-sm:py-2;
   }
 
   /* Inline code */
@@ -256,7 +256,7 @@
 
   /* Code block */
   .article-note pre {
-    @apply bg-zinc-950 text-zinc-100 rounded-xl p-4 overflow-x-auto font-mono;
+    @apply dark:bg-zinc-950 dark:text-zinc-100 rounded-xl p-4 overflow-x-auto font-mono;
   }
 
   .article-note pre code {
@@ -265,7 +265,7 @@
 
   /* Horizontal rule */
   .article-note hr {
-    @apply my-6 border-zinc-700 max-sm:my-4;
+    @apply my-6 dark:border-zinc-700 max-sm:my-4;
   }
 
   /* Images */
@@ -279,7 +279,7 @@
   }
 
   .article-note thead {
-    @apply bg-zinc-800;
+    @apply dark:bg-zinc-800;
   }
 
   .article-note th {
@@ -287,12 +287,12 @@
   }
 
   .article-note td {
-    @apply border border-zinc-700 px-4 py-3 max-sm:py-1 max-sm:px-2;
+    @apply border dark:border-zinc-700 px-4 py-3 max-sm:py-1 max-sm:px-2;
   }
 
   /* Strong / emphasis */
   .article-note strong {
-    @apply font-bold text-zinc-100;
+    @apply font-bold dark:text-zinc-100;
   }
 
   .article-note em {

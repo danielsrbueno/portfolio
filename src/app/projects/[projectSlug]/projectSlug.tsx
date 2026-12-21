@@ -1,0 +1,141 @@
+"use client"
+
+import Image from "next/image";
+import { getProjectBySlug } from "@/data/projects";
+import { Safari } from "@/components/ui/safari";
+import { Calendar, Github, SquareArrowOutUpRight } from "lucide-react";
+import { Techs, ITech } from "@/data/techs";
+import { Separator } from "@/components/ui/separator";
+import { Button } from "@/components/ui/button";
+import Link from "next/link";
+import InviteCard from "@/components/shared/invite-card";
+import Footer from "@/components/shared/footer";
+import { motion } from "framer-motion"
+import { redirect } from "next/navigation";
+
+export default function ProjectSlug({ slug }: {slug: string}) {
+  const project = getProjectBySlug(slug)
+  
+  if(!project)
+    return redirect("/not-found")
+
+  const getTechByName = (name: string) => {
+    return Techs.flatMap(group => group.items).find((tech) => tech.name === name);
+  }
+
+  const techs: ITech[] = project?.tags
+      .map(tag => getTechByName(tag.name))
+      .filter((tech): tech is ITech => tech !== undefined)
+
+  return (
+    <section className="">
+      {
+        <>
+          <motion.div 
+            className="max-w-dvw h-dvh flex items-center justify-center pb-[12dvh] flex-col md:flex-row" 
+            style={{ background: `linear-gradient(to bottom, ${project?.theme}, #00000000)` }}
+            initial={{ opacity: 0, y: -10, filter: "blur(20px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            transition={{ type: "spring", stiffness: 100, damping: 20, delay: 1 }}
+          >
+            <motion.div 
+              className="justify-center items-center sm:w-full sm:px-10 flex max-sm:px-2 flex-wrap gap-x-10 gap-y-6 pt-28 pb-8 min-[1185px]:pt-0" 
+              initial={{ opacity: 0, y: -10, filter: "blur(20px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              transition={{ type: "spring", stiffness: 100, damping: 20, delay: 1.5 }}
+            >
+              <div className="">
+                <span className="flex justify-center items-center gap-3 mb-6">
+                  <Image
+                    className="w-28 h-28 drop-shadow-xl drop-shadow-black/20 xl:w-32 2xl:h-32"
+                    src={project.icon}
+                    alt={project.title + " icon"}
+                    width={128}
+                    height={128}
+                  />
+                  <h1 className="font-black font-mono text-5xl drop-shadow-lg 2xl:text-7xl max-w-96">{project.title}</h1>
+                </span>
+                <div className="w-full flex flex-row items-center gap-2 justify-center sm:gap-4 sm:mt-0 sm:pb-10 sm:px-10 sm:flex-nowrap md:px-4">
+                  {
+                    project.link && (
+                      <Link href={project.link} target="_blank" rel="noopener noreferrer">
+                        <Button className="cursor-pointer relative overflow-hidden transition-all duration-300 hover:bg-background hover:text-accent-foreground hover:ring-2 hover:ring-neutral-800 hover:ring-offset-2"><SquareArrowOutUpRight /> Visitar projeto</Button>
+                      </Link>
+                    )
+                  }
+                  <Link href={project.repository} target="_blank" rel="noopener noreferrer">
+                    <Button className="cursor-pointer relative overflow-hidden transition-all duration-300 hover:bg-background hover:text-accent-foreground hover:ring-2 hover:ring-neutral-800 hover:ring-offset-2"><Github /> Ver repositório</Button>
+                  </Link>
+                </div>
+              </div>
+              <motion.div 
+                className="flex max-2xl:scale-80 max-w-[780px]"
+                initial={{ opacity: 0, y: -10, filter: "blur(20px)" }}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                transition={{ type: "spring", stiffness: 100, damping: 20, delay: 1.8 }}
+              >
+                <Safari className="min-h-[240px] sm:min-h-[360px] md:min-h-[420px] -z-0 drop-shadow-lg" url={project.link} imageSrc={project.image} videoSrc={project.video} />
+              </motion.div>
+            </motion.div>
+          </motion.div>
+          <motion.div 
+            className="border-2 bg-background -mt-[20dvh] z-10 p-6 sm:p-10 2xl:max-w-7xl mx-auto rounded-xl max-w-6xl"
+            initial={{ opacity: 0, y: 20, filter: "blur(20px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            transition={{ type: "spring", stiffness: 100, damping: 20, delay: 2 }}
+          >
+            <p className="flex gap-2 font-medium font-mono text-muted-foreground items-center text-sm sm:text-base"><Calendar />{project?.date} | {project.filters.join(", ")}</p>
+            <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 scale-80 py-2">
+              {techs?.map((tech) => (
+                <div key={tech.name} className="flex items-center gap-1.5 bg-secondary/65 shadow px-2 py-1.5 rounded-lg border border-primary/10 hover:border-primary hover:scale-[103%] transition-all sm:rounded-xl sm:py-2 sm:px-3">
+                <Image
+                  src={tech.icon}
+                  alt={tech.name}
+                  width={20}
+                  height={20}
+                  className="w-5 h-5 sm:w-6 sm:h-6"
+                />
+                <span className="text-foreground font-mono font-bold tracking-tighter text-sm sm:text-base">
+                  {tech.name}
+                </span>
+              </div>))}
+            </div>
+            <div>
+              {project.content?.map((contentItem, index) => (
+                <div key={index} className="mb-6 text-justify">
+                  {contentItem.type === "heading" && (
+                    <>
+                      <h2 className="ml-2 font-semibold text-lg sm:text-2xl mt-5">{contentItem.content}</h2>
+                      <Separator className="mt-2" />
+                    </>
+                  )}
+                  {contentItem.type === "paragraph" && (
+                    <span className="ml-2 text-sm sm:text-base">{contentItem.content}</span>
+                  )}
+                  {contentItem.type === "image" && (
+                    <div className="w-full flex justify-center mt-4">
+                      <Image
+                        width={1000}
+                        height={800}
+                        src={contentItem.content}
+                        alt="Project related"
+                        className="rounded-lg border border-secondary shadow-lg object-contain"
+                      />
+                    </div>
+                  )}
+                  {contentItem.type === "caption" && (
+                    <div className="w-full flex justify-center -mt-4 mb-4">
+                      <span className="text-center text-sm italic text-muted-foreground">{contentItem.content}</span>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </motion.div>
+          <InviteCard className="my-10"/>
+          <Footer />
+        </>
+      }
+    </section>
+  )
+}
