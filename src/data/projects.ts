@@ -8,15 +8,16 @@ export interface IContent {
   content: string;
 }
 
+
 export interface IProject {
   slug: string;
   icon: string;
   title: string;
   summary: string;
   image: string;
-  mobileImage: string;
+  mobileImage?: string;
   description: string;
-  link: string;
+  link?: string;
   repository: string;
   tags: ProjectTag[];
   date: string;
@@ -24,6 +25,10 @@ export interface IProject {
   filters: string[];
   content: readonly IContent[];
   video?: string;
+}
+
+export const getProjectBySlug = (slug: string): IProject => {
+  return projects.filter(p => p.slug == slug)[0]
 }
 
 export const projects = [
