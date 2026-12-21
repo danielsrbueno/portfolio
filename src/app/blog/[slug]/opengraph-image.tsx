@@ -24,8 +24,11 @@ export default async function Image ({ params }: IPageProps) {
     (
       <div
         style={{
-          fontSize: 128,
+          fontSize: 96,
           fontFamily: 'monospace',
+          fontStyle: 'italic',
+          color: "#fafafa",
+          textAlign: "center",
           background: article.image ? `url('${article.image}')` : '#09090b',
           width: '100%',
           height: '100%',
