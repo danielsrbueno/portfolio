@@ -3,7 +3,6 @@ import { ImageResponse } from 'next/og'
 import { IPageProps } from '@/app/blog/[slug]/page'
 import axios from "@/services/axios.service"
 import { IArticle } from '@/constants/types';
-import { notFound } from "next/navigation";
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 
@@ -19,23 +18,30 @@ const notoSerif = await readFile(
 export const contentType = 'image/png'
 
 export default async function Image ({ params }: IPageProps) {
-  const { slug } = await params
-  const apiResponse = await axios.get(`/article/${encodeURIComponent(slug)}`)
+  let title = 'Daniel Bueno'
 
-  const article: IArticle = apiResponse.data
+  try {
+    const { slug } = await params
+    const apiResponse = await axios.get(`/article/${encodeURIComponent(slug)}`)
+    const article: IArticle = apiResponse.data
 
-  if (!article?.title) notFound()
+    if (article?.title)
+      title = article.title
+  } catch {
+    title = 'Daniel Bueno'
+  }
 
   return new ImageResponse(
     (
       <div
         style={{
-          background: article.image ? `url('${article.image}')` : '#09090b',
+          background: 'linear-gradient(160deg, #09090b 0%, #18181b 60%, #27272a 100%)',
           width: '100%',
           height: '100%',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
+          padding: '64px',
         }}
       >
         <p 
@@ -43,8 +49,9 @@ export default async function Image ({ params }: IPageProps) {
             fontSize: 96,
             color: "#fafafa",
             textAlign: "center",
+            fontFamily: 'Noto Serif Medium',
           }}
-        >{article.title}</p>
+        >{title}</p>
       </div>
     ), {
       ...size,
