@@ -4,11 +4,17 @@ import { IPageProps } from '@/app/blog/[slug]/page'
 import axios from "@/services/axios.service"
 import { IArticle } from '@/constants/types';
 import { notFound } from "next/navigation";
+import { readFile } from 'node:fs/promises'
+import { join } from 'node:path'
 
 export const size = {
   width: 1200,
   height: 630,
 }
+
+const notoSerif = await readFile(
+  join(process.cwd(), 'assets/NotoSerif-MediumItalic.ttf')
+)
 
 export const contentType = 'image/png'
 
@@ -43,6 +49,16 @@ export default async function Image ({ params }: IPageProps) {
           }}
         >{article.title}</p>
       </div>
-    )
+    ), {
+      ...size,
+      fonts: [
+        {
+          name: 'Inter',
+          data: notoSerif,
+          style: 'italic',
+          weight: 600,
+        },
+      ],
+    }
   )
 }
