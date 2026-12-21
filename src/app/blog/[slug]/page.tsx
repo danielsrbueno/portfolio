@@ -29,7 +29,10 @@ export const generateMetadata = async ({ params }: IPageProps): Promise<Metadata
       type: "article",
       title: article.title,
       description: article.subtitle,
-      tags: article.tags 
+      tags: article.tags ,
+      images: {
+        url: article.image
+      }
     }
   }
 }
