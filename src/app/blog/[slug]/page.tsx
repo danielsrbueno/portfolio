@@ -24,7 +24,13 @@ export const generateMetadata = async ({ params }: IPageProps): Promise<Metadata
 
   return {
     title: article.title,
-    description: article.subtitle + " - " + (article.tags ?? []).join(", ")
+    description: article.subtitle + " - " + (article.tags ?? []).join(", "),
+    openGraph: {
+      type: "article",
+      title: article.title,
+      description: article.subtitle,
+      tags: article.tags 
+    }
   }
 }
 
