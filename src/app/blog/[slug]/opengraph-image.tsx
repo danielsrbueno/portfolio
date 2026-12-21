@@ -41,9 +41,6 @@ export default async function Image ({ params }: IPageProps) {
         <p 
           style={{
             fontSize: 96,
-            fontFamily: 'serif',
-            fontStyle: 'italic',
-            fontWeight: 700,
             color: "#fafafa",
             textAlign: "center",
           }}
@@ -53,10 +50,10 @@ export default async function Image ({ params }: IPageProps) {
       ...size,
       fonts: [
         {
-          name: 'Inter',
+          name: 'Noto Serif Medium',
           data: notoSerif,
           style: 'italic',
-          weight: 600,
+          weight: 500,
         },
       ],
     }
