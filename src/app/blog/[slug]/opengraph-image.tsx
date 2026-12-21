@@ -1,105 +1,41 @@
 
-import { ImageResponse } from "next/og";
-import axios from "@/services/axios.service";
-import { IArticle } from "@/constants/types";
+import { ImageResponse } from 'next/og'
+import { IPageProps } from '@/app/blog/[slug]/page'
+import axios from "@/services/axios.service"
+import { IArticle } from '@/constants/types';
 import { notFound } from "next/navigation";
-
-export const runtime = "nodejs";
 
 export const size = {
   width: 1200,
   height: 630,
-};
-
-export const contentType = "image/png";
-
-interface IImageProps {
-  params: Promise<{ slug: string }>;
 }
 
-export default async function Image({ params }: IImageProps) {
-  const { slug } = await params;
+export const contentType = 'image/png'
 
-  const response = await axios.get(
-    `/article/${encodeURIComponent(slug)}`
-  );
+export default async function Image ({ params }: IPageProps) {
+  const { slug } = await params
+  const apiResponse = await axios.get(`/article/${encodeURIComponent(slug)}`)
 
-  const article = response.data as IArticle;
+  const article: IArticle = apiResponse.data
 
-  if (!article?.title) {
-    notFound();
-  }
+  if (!article?.title) notFound()
 
   return new ImageResponse(
     (
       <div
         style={{
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          width: "100%",
-          height: "100%",
-          padding: "60px",
-          backgroundColor: "#09090b",
-          backgroundImage: article.image
-            ? `url(${article.image})`
-            : undefined,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          color: "#ffffff",
-          fontFamily: "monospace",
+          fontSize: 128,
+          fontFamily: 'monospace',
+          background: article.image ? `url('${article.image}')` : '#09090b',
+          width: '100%',
+          height: '100%',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "center",
-            width: "100%",
-            height: "100%",
-            padding: "40px",
-            backgroundColor: "rgba(0, 0, 0, 0.65)",
-            borderRadius: "24px",
-          }}
-        >
-          <div
-            style={{
-              fontSize: 32,
-              marginBottom: 30,
-              color: "#a1a1aa",
-            }}
-          >
-            DANIEL BUENO · BLOG
-          </div>
-
-          <div
-            style={{
-              fontSize: 64,
-              fontWeight: 700,
-              textAlign: "center",
-              lineHeight: 1.2,
-            }}
-          >
-            {article.title}
-          </div>
-
-          {article.subtitle && (
-            <div
-              style={{
-                fontSize: 26,
-                marginTop: 30,
-                color: "#d4d4d8",
-                textAlign: "center",
-              }}
-            >
-              {article.subtitle}
-            </div>
-          )}
-        </div>
+        {article.title}
       </div>
-    ),
-    size
-  );
+    )
+  )
 }
