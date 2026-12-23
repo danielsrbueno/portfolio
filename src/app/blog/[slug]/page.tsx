@@ -18,21 +18,23 @@ export const generateMetadata = async ({ params }: IPageProps): Promise<Metadata
   const { slug } = await params
   const apiResponse = await axios.get(`/article/${encodeURIComponent(slug)}`)
 
-  const article: IArticle = apiResponse.data
+  if(apiResponse.status != 200)
+    notFound()
 
-  if (!article?.title) notFound()
+  const article: IArticle = apiResponse.data
 
   return {
     title: article.title,
-    description: article.subtitle + " - " + (article.tags ?? []).join(", "),
+    description: article.subtitle + " - " + article.tags.join(", "),
     openGraph: {
       type: "article",
       title: article.title,
       description: article.subtitle,
-      tags: article.tags ,
+      tags: article.tags,
       images: {
         url: article.image
-      }
+      },
+      publishedTime: article.createdAt
     }
   }
 }
@@ -67,7 +69,7 @@ export default async function ArticlePage({ params }: IPageProps) {
             <Image src={article.image} className="w-full rounded" alt="" width={1080} height={720} />
           )}
           <div className="absolute inset-0 bg-gradient-to-b from-transparent to-background via-transparent"></div>
-          <h1 className="absolute -bottom-10 max-sm:text-2xl text-4xl text-zinc-50 font-serif italic font-bold text-center max-w-xl">
+          <h1 className="absolute -bottom-10 max-sm:text-2xl text-4xl dark:text-zinc-50 font-serif italic font-bold text-center max-w-xl">
             {article?.title}
           </h1>
         </div>
