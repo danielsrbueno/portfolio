@@ -80,7 +80,7 @@ export const timelineItemData: ITimelineItemProps[] = [
     id: 9,
     title: "O que vem pela frente",
     description:
-      <>Como o estágio irá se iniciar de fato somente em april, mal posso esperar para começar no mercado corporativo. Tenho a convicção que será um ano intenso principalmente por consciliar o estágio com a faculdade, mas tenho certeza que será mais um ano de muita evolução profissional.</>,
+      <>Como o estágio irá se iniciar de fato somente em abril, mal posso esperar para começar no mercado corporativo. Tenho a convicção de que será um ano intenso, principalmente por conciliar o estágio com a faculdade, mas tenho certeza de que será mais um ano de muita evolução profissional.</>,
     image: "https://res.cloudinary.com/dtvc1ejqk/image/upload/v1797816564/photo-1535957998253-26ae1ef29506_gbijz6.avif",
     type: "work"
   },
