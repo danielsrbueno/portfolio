@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { DraggableCardBody, DraggableCardContainer } from "@/components/ui/draggable-card";
 import { hobbies } from "@/data/hobbies";
-import { AuroraBackground } from "@/components/ui/aurora-background";
+// import { AuroraBackground } from "@/components/ui/aurora-background";
 import InviteCard from "@/components/shared/invite-card";
 import Footer from "@/components/shared/footer";
 import { Timeline } from "@/components/ui/timeline";
@@ -16,9 +16,9 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <section className="h-full w-full relative">
-      <div className=" w-fit h-fit max-w-dvw mx-auto -z-10">
+      {/* <div className=" w-fit h-fit max-w-dvw mx-auto -z-10">
         <AuroraBackground className="bg-background absolute left-0 flex h-full w-full -z-10 opacity-60 contrast-110 saturate-130"><span /></AuroraBackground>
-      </div>
+      </div> */}
       <section className="flex flex-col z-10 p-10 pt-32 max-w-6xl max-xl:px-2 2xl:max-w-7xl mx-auto">
         <AnimatedContent>
           <h2 className="text-4xl font-black font-serif italic sm:text-5xl">Minha trajetória</h2>
